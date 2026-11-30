@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f16">
+<title>واکی‌تاکی</title>
+<style>
+:root{--bg:#0a0f16;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.085);--line:rgba(255,255,255,.1);--tx:#e9f1f8;--mut:#8ea3b6;--acc:#35d8ff;--txc:#ffb020;--rxc:#3be8a0;--bad:#ff5a6a;--r:18px;color-scheme:dark}
+:root[data-theme=light]{--bg:#edf2f7;--card:#ffffff;--card2:#eef3f8;--line:rgba(15,35,55,.14);--tx:#0e1b28;--mut:#587084;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;color:var(--tx);font:15px/1.65 Vazirmatn,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;background:radial-gradient(900px 520px at 90% -8%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 62%),radial-gradient(700px 480px at -5% 105%,rgba(255,176,32,.09),transparent 60%),var(--bg);background-attachment:fixed;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-family:ui-monospace,"SF Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.ic{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.28em}
+.ic.big{width:44px;height:44px;stroke-width:1.6}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(calc(var(--bl,8px)*1.75));border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 35%,#000));color:var(--acct,#00141c)}
+.brand b{display:block;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--mut);font-size:12px}
+.pill{padding:3px 14px;border-radius:99px;background:var(--card2);color:var(--mut);font-size:13px;border:1px solid var(--line);white-space:nowrap}
+body[data-mode=tx] .pill{background:var(--txc);color:#241500;border-color:transparent}
+body[data-mode=rx] .pill{background:var(--rxc);color:#00281a;border-color:transparent}
+.ibtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+body.off header .logo{filter:grayscale(1) opacity(.6)}
+/* layout */
+main{max-width:1120px;margin:0 auto;padding:16px}
+.pg{display:none;animation:fade .25s}.pg.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(var(--bl,8px))}
+.card h3{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2.ph{font-size:20px;margin:6px 0 14px;display:flex;align-items:center;gap:10px}
+.hint{color:var(--mut);font-size:13px}
+.dash{display:grid;gap:14px;grid-template-columns:1fr}
+.col2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){
+  .dash{grid-template-columns:1.1fr .9fr}.hero{grid-row:span 2}.wide{grid-column:1/-1}
+  .col2{grid-template-columns:1fr 1fr}
+  main{margin-inline-start:92px;margin-inline-end:auto;max-width:1240px}
+  header{padding-inline-start:108px}
+  body{padding-bottom:24px}
+}
+/* nav */
+nav{position:fixed;z-index:20;inset-inline:0;bottom:0;display:flex;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(calc(var(--bl,8px)*1.75));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;position:relative;background:none;border:0;padding:9px 2px 8px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px}
+nav button .ic{width:22px;height:22px}
+nav button.on{color:var(--acc)}
+nav button.on::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--acc)}
+.bdg{position:absolute;top:4px;inset-inline-end:calc(50% - 20px);min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+@media(min-width:900px){
+  nav{inset-inline:auto;inset-inline-start:0;top:0;bottom:0;width:92px;flex-direction:column;justify-content:flex-start;gap:6px;padding:84px 6px 0;border-top:0;border-inline-end:1px solid var(--line)}
+  nav button{flex:none;padding:12px 2px;border-radius:14px;font-size:12px}
+  nav button.on{background:var(--card2)}
+  nav button.on::before{inset-inline-start:0;top:12px;width:3px;height:calc(100% - 24px);border-radius:0 4px 4px 0}
+  .bdg{inset-inline-end:14px}
+}
+/* hero / lcd */
+.lcd{border-radius:14px;padding:12px 16px;background:linear-gradient(180deg,#07130f,#0a1a14);border:1px solid rgba(80,255,190,.18);box-shadow:inset 0 0 30px rgba(0,0,0,.6);color:#8dffd0;direction:ltr;font-family:ui-monospace,Consolas,monospace}
+.lcd-top{display:flex;justify-content:space-between;font-size:12px;opacity:.7;letter-spacing:.08em}
+.lcd-f{font-size:46px;line-height:1.15;text-shadow:0 0 14px rgba(80,255,190,.55);display:flex;align-items:baseline;gap:8px}
+.lcd-f small{font-size:15px;opacity:.7}
+.lcd-row{display:flex;gap:16px;font-size:13px;flex-wrap:wrap;opacity:.9}
+.lcd-row b{font-weight:700}
+body[data-mode=tx] .lcd{color:#ffcd73;border-color:rgba(255,176,32,.35)}
+body[data-mode=tx] .lcd-f{text-shadow:0 0 14px rgba(255,176,32,.6)}
+#wave{width:100%;height:100px;display:block;margin:12px 0 4px}
+.ptt-row{display:flex;justify-content:center;padding:6px 0 4px}
+#ptt{position:relative;width:176px;height:176px;border-radius:50%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;color:var(--tx);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--acc) 22%,#223) ,#141c26 72%);box-shadow:0 0 0 2px var(--line),0 16px 34px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .2s}
+#ptt.down,body[data-mode=tx] #ptt{background:radial-gradient(circle at 50% 35%,#ffb55a,#e26a0a 74%);color:#1d0d00;box-shadow:0 0 0 2px var(--txc),0 0 60px rgba(255,150,30,.55);transform:scale(.96)}
+body[data-mode=tx] #ptt::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--txc);animation:ping 1.2s infinite}
+body[data-mode=rx] #ptt{box-shadow:0 0 0 2px var(--rxc),0 0 46px rgba(59,232,160,.4)}
+@keyframes ping{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.25)}}
+/* gauges */
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.gauge{position:relative}
+.gauge svg{width:100%;max-width:120px;display:block;margin:0 auto}
+.gauge circle{fill:none;stroke-width:9;stroke-linecap:round}
+.gauge .trk{stroke:var(--line)}
+.gauge .val{stroke:var(--acc);stroke-dasharray:264;stroke-dashoffset:264;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .5s}
+.gw{position:relative;max-width:120px;margin:0 auto}
+.gv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1.1}
+.gauge small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.stp{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.stp button{width:30px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card2);font-weight:700}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.tile .ic{width:26px;height:26px;color:var(--acc)}
+.tile b{display:block;font-size:19px;line-height:1.2}
+.tile span{font-size:12px;color:var(--mut)}
+canvas.ch{width:100%;height:84px;display:block}
+.peers{display:flex;flex-direction:column;gap:8px}
+.peer{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:var(--card2)}
+.peer .t{margin-inline-start:auto;color:var(--mut);font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:13px;color:#fff;background:hsl(var(--h,200) 55% 42%)}
+.empty{color:var(--mut);text-align:center;padding:18px 6px}
+/* buttons / inputs */
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--acct,#00141c);border:0;border-radius:12px;padding:9px 18px;font-weight:700}
+.btn.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn.bad{background:var(--bad);color:#2a0006}
+.btn.sm{padding:5px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input[type=text],input[type=number],input[type=password],input[type=search],textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;outline:0}
+textarea{resize:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 190px);min-height:420px;padding:0;overflow:hidden}
+.ch-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ch-hd .grow{flex:1;min-width:140px}
+.ch-hd input{max-width:190px;padding:6px 12px}
+.faces{display:flex}.faces .av{width:28px;height:28px;font-size:11px;margin-inline-start:-8px;border:2px solid var(--bg)}
+#log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{display:flex;gap:8px;max-width:92%}
+.msg.tx{align-self:flex-start;flex-direction:row-reverse}
+.msg.rx{align-self:flex-end}
+.bub{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:8px 12px;min-width:90px;cursor:pointer}
+.msg.tx .bub{background:color-mix(in srgb,var(--acc) 20%,var(--card2));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.msg.pending .bub{opacity:.65}
+.who{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--mut)}
+.who b{color:var(--tx)}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0}
+.txt.clamp{max-height:9em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.more{background:none;border:0;color:var(--acc);font-size:12px;padding:0}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--mut)}
+.meta .st{display:inline-flex;align-items:center;gap:3px}
+.meta .ic{width:13px;height:13px}
+.acts{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}
+.msg.open .acts{display:flex}
+.abtn{display:inline-flex;gap:5px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-size:12px}
+.abtn .ic{width:14px;height:14px}
+.strip{display:flex;gap:8px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+.chip{flex:none;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:13px}
+.chip:active{transform:scale(.96)}
+.comp{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line)}
+.comp textarea{max-height:140px;min-height:42px}
+.cring{--p:0;width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);font-size:9px;position:relative}
+.cring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
+.cring span{position:relative}
+.cring.over{background:conic-gradient(var(--bad) 100%,var(--bad) 0)}
+.emo{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-top:1px solid var(--line);max-height:190px;overflow:auto}
+.ed{font-size:11px;color:var(--acc)}
+.ebox{margin:4px 0}
+.ebox textarea{min-height:70px}
+.emo button{background:none;border:0;font-size:22px;padding:2px 5px;border-radius:8px}
+.emo button:hover{background:var(--card2)}
+/* quick */
+.qgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.qcard.hasv{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.qh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.qn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--card2);color:var(--tx);font-weight:700;font-size:12px}
+.qf{display:flex;align-items:center;gap:6px}
+.qc{font-size:12px;color:var(--mut);margin-inline-end:auto}
+.oled{direction:ltr;background:#02100a;border:2px solid #1a3a26;border-radius:10px;padding:10px 14px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#9dffc4;min-height:112px;box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
+.oled i{display:block;font-style:normal;white-space:pre}
+.oled .hd{opacity:.65;border-bottom:1px solid #1a3a26;margin-bottom:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input{max-width:240px}
+/* forms */
+.fgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+.f{padding:12px 0;border-bottom:1px solid var(--line)}
+.f:last-child{border:0;padding-bottom:0}
+.f label{display:flex;justify-content:space-between;margin-bottom:7px;gap:8px}
+.f label em{font-style:normal;color:var(--acc)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;direction:ltr;outline-offset:6px;background:linear-gradient(to right,var(--acc) var(--p,50%),var(--line) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;background:var(--card2);border:0;padding:8px 4px;font-size:13px;border-inline-start:1px solid var(--line)}
+.seg button:first-child{border:0}
+.seg button.on{background:var(--acc);color:var(--acct,#00141c);font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw>span{display:flex;align-items:center;gap:10px}
+.sw:last-child{border:0}
+.sw input{appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:21px;height:21px;border-radius:50%;background:var(--tx);transition:inset-inline-start .15s}
+.sw input:checked{background:var(--acc)}
+.sw input:checked::after{inset-inline-start:21px;background:var(--acct,#00141c)}
+.passw{display:flex;gap:6px}
+#spec{width:100%;height:auto;direction:ltr;display:block;cursor:crosshair}
+#spec text{font:11px ui-monospace,monospace;fill:var(--mut)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.mt{border:1px solid #1a3a26;border-radius:8px;padding:8px 2px;text-align:center;color:#9dffc4;font-size:10px;font-family:ui-monospace,monospace}
+.mt .ic{width:24px;height:24px;display:block;margin:0 auto 3px}
+.mt.sel{background:#9dffc4;color:#02100a}
+.rows .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rows .row:last-child{border:0}.rows .row span:first-child{color:var(--mut);display:flex;align-items:center;gap:8px}
+.sws{display:flex;gap:8px}
+.sws button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:var(--c)}
+.sws button.on{border-color:var(--tx)}
+#toasts{position:fixed;z-index:50;inset-inline:0;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--tx);color:var(--bg);padding:8px 18px;border-radius:99px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fade .2s}
+.toast.out{opacity:0;transition:opacity .35s}.toast.bad{background:var(--bad);color:#fff}
+.rf{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rf-dot{width:16px;height:16px;border-radius:50%;background:var(--mut);box-shadow:0 0 0 5px rgba(142,163,182,.18);flex:none}
+.rf-dot.ok{background:var(--rxc);box-shadow:0 0 0 5px rgba(59,232,160,.22)}
+.rf-dot.wait{background:var(--txc);box-shadow:0 0 0 5px rgba(255,176,32,.22)}
+.rf-dot.bad{background:var(--bad);box-shadow:0 0 0 5px rgba(255,90,106,.22)}
+.steps{display:grid;gap:6px}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.step i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.step.ok{color:var(--tx)}.step.ok i{background:var(--rxc);border-color:var(--rxc)}
+.devgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.dev{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card2)}
+.dev.off{opacity:.55}
+.dinfo{display:flex;flex-direction:column;min-width:0;flex:1}
+.dname{background:none;border:0;text-align:start;font-weight:700;padding:0;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dname:hover{color:var(--acc)}
+.convs{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-bottom:1px solid var(--line)}
+.cv{flex:none;display:flex;gap:6px;align-items:center;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:13px}
+.cv.on{background:var(--acc);color:var(--acct,#00141c);border-color:transparent;font-weight:700}
+.cv.off{opacity:.6}
+.cbd{min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+#pvbtn{touch-action:none;user-select:none;-webkit-user-select:none}
+#pvbtn.on{background:var(--txc);color:#241500}
+.msg.priv .bub{border-style:dashed}
+.rf2{position:relative;overflow:hidden;--rfc:var(--mut)}
+.rf2[data-s=ok]{--rfc:var(--rxc)}.rf2[data-s=wait]{--rfc:var(--txc)}.rf2[data-s=bad]{--rfc:var(--bad)}
+.rf2::before{content:"";position:absolute;inset:-30% auto auto -20%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rfc) 26%,transparent),transparent 70%);pointer-events:none}
+.rf2>*{position:relative}
+.rf-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rf b{font-size:18px}
+.radar-wrap{display:grid;place-items:center;margin:6px 0}
+#radar{width:100%;max-width:340px;height:auto;display:block;color:var(--rfc)}
+#radar .ring{fill:none;stroke:var(--rfc);stroke-opacity:.28}
+#radar .pulse{transform-box:view-box;transform-origin:160px 160px;animation:rpulse 3.2s ease-out infinite}
+#radar .pulse.p2{animation-delay:1.6s}
+@keyframes rpulse{from{transform:scale(.25);opacity:.8}to{transform:scale(1);opacity:0}}
+#radar .sweep{transform-box:view-box;transform-origin:160px 160px;animation:rsweep 4.5s linear infinite}
+@keyframes rsweep{to{transform:rotate(360deg)}}
+#radar .me{fill:color-mix(in srgb,var(--rfc) 30%,var(--bg));stroke:var(--rfc);stroke-width:3}
+#radar .met{fill:var(--tx);font:700 12px system-ui,sans-serif}
+#radar line{stroke:var(--rfc);stroke-opacity:.4;stroke-width:1.6}
+#radar line.act{stroke-opacity:1;stroke-dasharray:4 6;animation:rdash .6s linear infinite}
+@keyframes rdash{to{stroke-dashoffset:-10}}
+#radar .rn{cursor:pointer}
+#radar .rn .body{stroke:var(--bg);stroke-width:3}
+#radar .rn .ini{fill:#fff;font:700 12px system-ui,sans-serif}
+#radar .rn .lbl{fill:var(--tx);font:11px system-ui,sans-serif}
+#radar .rn .ring2{fill:none;stroke:var(--acc);stroke-width:3;opacity:0}
+#radar .rn.sel .ring2{opacity:1}
+.steps{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.step{flex-direction:column;text-align:center;gap:6px;padding:10px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:12px}
+.step .ic{width:22px;height:22px}
+.step.ok{border-color:color-mix(in srgb,var(--rxc) 60%,transparent)}.step.ok .ic{color:var(--rxc)}
+.rf-stats{margin-top:10px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:28px;margin-bottom:6px;direction:ltr}
+.bars i{width:9px;border-radius:3px;background:var(--line)}
+.bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:11px}.bars i:nth-child(3){height:16px}.bars i:nth-child(4){height:22px}.bars i:nth-child(5){height:28px}
+.bars i.on{background:var(--rfc)}
+.rfq{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.rfq-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:13px;color:var(--mut)}
+.qto{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:5px 10px;max-width:62%;color:var(--tx)}
+.qtol{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.rfq-c{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow:auto}
+.rfq-a{display:flex;gap:8px;margin-top:10px}
+.av{background-size:cover;background-position:center}
+.av.big{width:64px;height:64px;font-size:20px}
+.peers{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.peer{padding:10px 12px;border:1px solid var(--line)}
+.pinfo{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.4}
+.pinfo b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinfo .t{margin:0}
+.pid{font-size:12px;color:var(--acc)}
+.pact{display:flex;gap:6px;margin-top:6px}
+.cwin{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.pw{height:min(560px,calc(100dvh - 190px))}
+.pw.closed{display:none}
+.pw.min{height:auto;min-height:0}
+.pw.min .plog,.pw.min .strip,.pw.min .emo,.pw.min .comp{display:none}
+.pw.unread{border-color:var(--acc)}
+.pw .ch-hd .grow{min-width:90px}
+.plog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.btn.on{background:var(--txc);color:#241500}
+.cnt{font-size:11px;color:var(--mut);align-self:center;min-width:52px;text-align:center}
+.prof{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pav{width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;background:hsl(var(--h,200) 55% 42%);background-size:cover;background-position:center;border:3px solid var(--line)}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.dash{display:block;column-gap:14px;column-count:1}
+.dash>.card,.dash>.tiles{break-inside:avoid;margin-bottom:14px}
+.dash>.tiles{column-span:all;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media(min-width:900px){.dash{column-count:2}.hero{grid-row:auto}}
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero #wave{margin:0}
+.ptt-zone{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.ptt-side{flex:1 1 200px;min-width:190px;display:flex;flex-direction:column;gap:10px}
+.lvl{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rxc);transition:width .2s}
+.bar.t i{background:var(--txc)}
+.ptt-meta{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.ptt-meta .ic{width:18px;height:18px;color:var(--acc)}
+.gw{max-width:140px}
+.rf-body{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.rf-body .radar-wrap{flex:1 1 250px;max-width:340px;margin:0 auto}
+.rf-side{flex:1 1 220px;min-width:200px}
+.rf-side .steps{grid-template-columns:1fr;margin-top:0}
+.rf-side .step{flex-direction:row;text-align:start;gap:10px;padding:8px 10px}
+.rf-side .step .ic{width:20px;height:20px}
+.peers{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.nb{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.nb>.ic{color:var(--acc)}
+.nbf{display:flex;margin-inline:4px}
+.nbf .av{width:24px;height:24px;font-size:10px;margin-inline-start:-8px;border:2px solid var(--bg)}
+.nbf .av:first-child{margin-inline-start:0}
+.nbc{font-weight:700;color:var(--acc)}
+.nbp{position:fixed;z-index:30;top:calc(62px + env(safe-area-inset-top));inset-inline-end:12px;width:min(440px,calc(100vw - 24px));max-height:70dvh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.nbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.nbp .peers{grid-template-columns:1fr}
+.dash>.live{column-span:all;break-inside:avoid;margin-bottom:14px;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.dash>.live{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.live>.card{display:flex;flex-direction:column;justify-content:center;margin:0}
+.live .tiles{grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;margin:0}
+html[dir=ltr] .msg.tx{align-self:flex-end;flex-direction:row-reverse}
+html[dir=ltr] .msg.rx{align-self:flex-start;flex-direction:row}
+.dash{display:grid;column-count:auto;gap:14px;grid-template-columns:1fr}
+.dash>.card,.dash>.tiles{margin:0;break-inside:auto}
+.dash>.live{display:contents}
+@media(min-width:900px){.dash{grid-template-columns:1fr 1fr}}
+.hero{justify-content:space-between}
+.hero #wave{flex:1 1 100px;height:auto;min-height:100px}
+.dash canvas.ch{height:120px}
+.ibtn.lang{width:auto;padding:0 10px;display:flex;align-items:center;gap:5px}
+.ibtn.lang span{font-size:11px;font-weight:700;color:var(--acc)}
+@media(min-width:900px){main{margin-inline:auto;max-width:none;width:min(1240px,calc(100% - 216px))}}
+.lcd{user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;padding:14px 18px}
+.lcd:focus-visible{outline:2px solid #8dffd0;outline-offset:3px}
+.lcd-top{font-size:15px;opacity:.85}
+#lcdRpd{font-size:17px;font-weight:700;letter-spacing:.08em}
+.lcd-f{font-size:56px;justify-content:space-between;align-items:center;gap:6px}
+.lcd-f .lf{display:flex;align-items:baseline;gap:8px}
+.lcd-f small{font-size:18px}
+.lcd-row{font-size:15px;margin-top:2px}
+.lcd-arrow{background:rgba(141,255,208,.1);border:1px solid rgba(141,255,208,.35);color:inherit;border-radius:12px;width:44px;height:44px;font-size:30px;line-height:1;cursor:pointer;flex:none}
+.lcd-arrow:active{background:rgba(141,255,208,.28)}
+.lcd-ruler{position:relative;height:14px;margin-top:10px;border-radius:7px;background:repeating-linear-gradient(90deg,rgba(141,255,208,.45) 0 1px,transparent 1px 8px);border-bottom:1px solid rgba(141,255,208,.4)}
+.lcd-ruler i{position:absolute;top:-3px;bottom:-3px;left:0;width:4px;margin-left:-2px;border-radius:2px;background:#8dffd0;box-shadow:0 0 10px rgba(141,255,208,.9)}
+body[data-mode=tx] .lcd-arrow{border-color:rgba(255,205,115,.5);background:rgba(255,205,115,.12)}
+body[data-mode=tx] .lcd-ruler i{background:#ffcd73;box-shadow:0 0 10px rgba(255,176,32,.9)}
+.gw{max-width:190px}
+.gauges{gap:14px}
+.gv{font-size:28px}
+.gauge small{font-size:14px;margin-top:4px}
+.stp button{width:38px;height:30px}
+.vbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .12s,transform .12s,box-shadow .12s}
+.vbtn:hover{border-color:var(--acc)}
+.vbtn.on,.vbtn.act{background:var(--txc);border-color:var(--txc);color:#241500;transform:scale(.94);box-shadow:0 0 0 4px rgba(255,176,32,.28)}
+.prof-embed{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+/* home page: columns may shrink, the frequency display scales with its box (no more layout blow-up on phones) */
+.dash{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dash>*{min-width:0}
+.live .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gauges{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile,.tile>div{min-width:0}
+.lcd{container-type:inline-size}
+.lcd-f{font-size:clamp(22px,7.6vw,56px);font-size:clamp(22px,calc((100cqw - 112px) / 5.4),56px)}
+.lcd-f .lf{flex:1;min-width:0;justify-content:center;white-space:nowrap}
+@media(max-width:520px){.lcd{padding:12px 14px}.lcd-arrow{width:38px;height:38px;font-size:26px}.lcd-top{font-size:13px}#lcdRpd{font-size:15px}.lcd-row{font-size:13px;gap:10px}}
+.bd{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)}
+.ignm{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.ignm .sw span{font-size:14px}
+.ignb{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--bad)}
+.ignb .ic{width:14px;height:14px}
+.peer.ign,.dev.ign{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.ibtn.muted{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+#otSeg{flex-wrap:wrap}
+@media(max-width:430px){.nbf{display:none}}
+@media(max-width:420px){.ibtn.lang span{display:none}}
+.brand>div{min-width:0}
+.sysgrid{column-count:1;column-gap:14px}
+@media(min-width:900px){.sysgrid{column-count:2}}
+.sysgrid>.card{break-inside:avoid;margin-bottom:14px}
+.sws{flex-wrap:wrap;gap:7px}
+.sws button{width:28px;height:28px}
+.clr{width:44px;height:32px;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px;cursor:pointer}
+.audsel{margin-top:8px;max-width:100%;width:100%}
+.bar.mic{margin-top:10px}
+@media(max-width:600px){
+  .ic{width:1.1em;height:1.1em}.ic.big{width:36px;height:36px}
+  nav button .ic{width:19px;height:19px}nav button{font-size:10px;padding:7px 2px 6px}
+  .tile .ic{width:22px;height:22px}.nbf .av{width:20px;height:20px;font-size:9px}
+}
+/* mobile header: device name under the logo, bigger and evenly spaced icons */
+@media(max-width:600px){
+  header{gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+  .brand{flex:1 1 0;min-width:48px;flex-direction:column;align-items:flex-start;gap:3px}
+  .brand>div{width:100%}
+  .logo{width:40px;height:40px;border-radius:13px}
+  .brand b{font-size:12px;line-height:1.3;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .brand small{display:none}
+  header .ic{width:22px;height:22px}
+  header .ibtn,header .nb{height:42px;border-radius:13px}
+  header .ibtn{width:42px}
+  header .ibtn.lang{width:auto;min-width:42px;padding:0 9px}
+  header .nb{padding:0 8px;gap:6px}
+  header .pill{display:flex;align-items:center;justify-content:center;height:42px;width:68px;padding:2px 6px;border-radius:13px;font-size:11px;line-height:1.2;text-align:center;white-space:normal;max-width:none;overflow:visible}
+  .nbp{top:calc(76px + env(safe-area-inset-top))}
+}
+/* glass mode: translucent boxes + blur on every page (blur slider and density slider in Settings) */
+:root{--gbg:rgba(255,255,255,.1);--gbd:rgba(255,255,255,.16)}
+html[data-glass="1"] body{background:radial-gradient(900px 520px at 90% -8%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 62%),radial-gradient(700px 480px at -5% 105%,rgba(255,176,32,.2),transparent 60%),radial-gradient(520px 420px at 45% 48%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+html[data-glass="1"] :is(.card,.tile,.qcard,.nb,.ibtn,.step,.ptt-meta,.nbp,.ignm,.peer,.dev,.bub,.chip,.cv,.abtn){background:var(--gbg);border-color:var(--gbd)}
+html[data-glass="1"] :is(.card,.tile,.qcard,.nb,.ibtn,.step,.ptt-meta,.nbp,.ignm){-webkit-backdrop-filter:blur(var(--bl,8px)) saturate(1.5);backdrop-filter:blur(var(--bl,8px)) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 28px rgba(0,0,0,.16)}
+html[data-glass="1"] :is(.nbp,.ignm){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+html[data-glass="1"] :is(header,nav){background:color-mix(in srgb,var(--bg) 38%,transparent);-webkit-backdrop-filter:blur(calc(var(--bl,8px)*1.75)) saturate(1.6);backdrop-filter:blur(calc(var(--bl,8px)*1.75)) saturate(1.6)}
+html[data-glass="1"] .msg.tx .bub{background:color-mix(in srgb,var(--acc) 24%,var(--gbg))}
+html[data-glass="1"] :is(.dev,.peer,.step,.ptt-meta,.chip,.cv,.abtn,.bub){-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="idle">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2"/><path d="M7.5 4.5a6.4 6.4 0 000 9M16.5 4.5a6.4 6.4 0 010 9M12 11l-3 10M12 11l3 10M9.5 17h5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 016 5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 012-2h10"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 008 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6v1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-volx" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1011.4 0"/></symbol>
+<symbol id="i-lost" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="brand"><span class="logo"><svg class="ic"><use href="#i-tower"/></svg></span><div><b id="title">واکی‌تاکی</b><small id="sub">در حال اتصال…</small></div></div>
+  <button class="nb" id="nbBtn" aria-label="دستگاه‌های نزدیک" aria-expanded="false"><svg class="ic"><use href="#i-users"/></svg><span class="nbf" id="nbFaces"></span><span class="nbc num" id="nbCount">0</span></button>
+  <span class="pill" id="mode">قطع</span>
+  <button class="ibtn" id="bTheme" aria-label="تغییر تم"><svg class="ic"><use href="#i-moon"/></svg></button>
+  <button class="ibtn" id="bMute" aria-label="قطع صدا و اعلان‌ها"><svg class="ic"><use href="#i-vol"/></svg></button>
+  <button class="ibtn lang" id="bLang" aria-label="تغییر زبان"><svg class="ic"><use href="#i-globe"/></svg><span id="bLangT">EN</span></button>
+</header>
+<div class="nbp" id="nbPanel" hidden><div class="nbh"><span>دستگاه‌های نزدیک</span><span class="hint" id="nbSub"></span></div><p class="hint" style="margin:-4px 0 10px">برای نادیده‌گرفتن یک دستگاه، روی کارتش نگه دار.</p><div class="peers" id="peers"></div></div>
+
+<div class="bd" id="ignBd" hidden></div>
+<div class="ignm" id="ignMenu" hidden role="dialog" aria-label="نادیده‌گرفتن دستگاه">
+  <div class="nbh"><b id="ignName">-</b></div>
+  <label class="sw"><span><svg class="ic"><use href="#i-volx"/></svg>نادیده‌گرفتن در گروه (پیام و صدا)</span><input type="checkbox" id="igG"></label>
+  <label class="sw"><span><svg class="ic"><use href="#i-volx"/></svg>نادیده‌گرفتن در چت خصوصی (پیام و صدا)</span><input type="checkbox" id="igP"></label>
+  <button class="btn ghost sm" id="igX" style="margin-top:10px">بستن</button>
+</div>
+<main>
+<!-- ============ داشبورد ============ -->
+<section class="pg on" id="p-dash"><div class="dash">
+  <div class="card hero">
+    <div class="lcd" id="lcd" tabindex="0" aria-label="نمایشگر فرکانس و کانال" title="برای تغییر کانال به چپ و راست بکش یا اسکرول کن">
+      <div class="lcd-top"><span id="lcdMode">STANDBY</span><span id="lcdRpd">CARRIER -</span></div>
+      <div class="lcd-f"><button class="lcd-arrow" id="chPrev" aria-label="کانال قبلی">&#8249;</button><span class="lf"><span id="lcdF">----</span><small>MHz</small></span><button class="lcd-arrow" id="chNext" aria-label="کانال بعدی">&#8250;</button></div>
+      <div class="lcd-ruler" id="lcdRuler"><i id="lcdMk"></i></div>
+      <div class="lcd-row"><span>CH <b id="lcdCh">-</b></span><span>GRP <b id="lcdGrp">-</b></span><span>PA <b id="lcdPa">-</b></span><span>RATE <b id="lcdRate">-</b></span></div>
+    </div>
+    <canvas id="wave" width="720" height="100"></canvas>
+    <div class="ptt-zone">
+      <button id="ptt" aria-label="نگه دار و صحبت کن"><svg class="ic big"><use href="#i-mic"/></svg><span>نگه دار و صحبت کن</span></button>
+      <div class="ptt-side">
+        <div class="lvl"><span>ارسال</span><div class="bar t"><i id="barTx"></i></div></div>
+        <div class="lvl"><span>دریافت</span><div class="bar"><i id="barRx"></i></div></div>
+        <div class="ptt-meta"><svg class="ic"><use href="#i-target"/></svg>هدف کلید PTT دستگاه: <b id="ptTarget">گروه</b></div>
+        <p class="hint">صدا از میکروفون خود دستگاه ارسال می‌شود. کلید Space هم کار می‌کند.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card rf2" id="rfcard" data-s="wait">
+    <div class="rf-head">
+      <div class="rf"><span class="rf-dot" id="rfDot"></span><div><b id="rfT1">در حال بررسی…</b><div class="hint" id="rfT2">&nbsp;</div></div></div>
+      <span class="pill" id="rfPill">اسکن…</span>
+    </div>
+    <div class="rf-body">
+    <div class="radar-wrap"><svg id="radar" viewBox="0 0 320 320" role="img" aria-label="نقشه دستگاه‌های اطراف"></svg></div>
+    <div class="rf-side">
+    <div class="steps">
+      <div class="step" id="rs1"><svg class="ic"><use href="#i-cpu"/></svg><span>ماژول شناسایی شد</span></div>
+      <div class="step" id="rs2"><svg class="ic"><use href="#i-tower"/></svg><span>روی کانال و گروه فعال</span></div>
+      <div class="step" id="rs3"><svg class="ic"><use href="#i-users"/></svg><span>دستگاه دیگر شنیده شد</span></div>
+    </div>
+    <div class="rf-stats">
+      <div class="bars" id="rfBars"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="rows">
+        <div class="row"><span>کیفیت لینک</span><span class="num" id="rfQ">-</span></div>
+        <div class="row"><span>آخرین بسته دریافتی</span><span class="num" id="rfLast">-</span></div>
+        <div class="row"><span>شناسه این دستگاه</span><span class="num" id="rfId">-</span></div>
+        <div class="row"><span>حامل در هوا</span><span id="rfCar">-</span></div>
+      </div>
+    </div>
+    </div></div>
+  </div>
+  <div class="live">
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-pulse"/></svg>شاخص‌های زنده</h3>
+    <div class="gauges">
+      <div class="gauge"><div class="gw"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" id="rQ" cx="50" cy="50" r="42"/></svg><div class="gv"><span id="vQ" class="num">-</span></div></div><small>کیفیت لینک</small></div>
+      <div class="gauge"><div class="gw"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" id="rV" cx="50" cy="50" r="42"/></svg><div class="gv"><span id="vV" class="num">-</span></div></div><small>ولوم</small><div class="stp"><button data-k="vol" data-d="-1">−</button><button data-k="vol" data-d="1">+</button></div></div>
+      <div class="gauge"><div class="gw"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" id="rM" cx="50" cy="50" r="42"/></svg><div class="gv"><span id="vM" class="num">-</span></div></div><small>گین میکروفون</small><div class="stp"><button data-k="mic" data-d="-1">−</button><button data-k="mic" data-d="1">+</button></div></div>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><svg class="ic"><use href="#i-send"/></svg><div><b class="num" id="tTx">0</b><span>صوت ارسالی</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-down"/></svg><div><b class="num" id="tRx">0</b><span>صوت دریافتی</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-lost"/></svg><div><b class="num" id="tLost">0</b><span>بسته افتاده</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-users"/></svg><div><b class="num" id="tPeers">0</b><span>دستگاه نزدیک</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-wifi"/></svg><div><b class="num" id="tCli">0</b><span>کلاینت وای‌فای</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-chat"/></svg><div><b class="num" id="tMsg">0</b><span>پیام ذخیره‌شده</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-layers"/></svg><div><b class="num" id="tHeap">0</b><span>حافظه آزاد</span></div></div>
+    <div class="tile"><svg class="ic"><use href="#i-clock"/></svg><div><b class="num" id="tUp">0</b><span>زمان روشن بودن</span></div></div>
+  </div>
+  </div>
+  <div class="card"><h3><svg class="ic"><use href="#i-lost"/></svg>افت بسته (٪) در ۶۰ ثانیه اخیر</h3><canvas class="ch" id="cLoss" width="600" height="168"></canvas></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-layers"/></svg>حافظه آزاد (KB)</h3><canvas class="ch" id="cHeap" width="600" height="168"></canvas></div>
+</div></section>
+
+<!-- ============ گفتگو ============ -->
+<section class="pg" id="p-chat">
+  <div class="card" style="margin-bottom:14px"><h3><svg class="ic"><use href="#i-users"/></svg>دستگاه‌های اطراف <span class="hint">روی نام دستگاه بزن تا چت خصوصی باز شود</span></h3><div class="devgrid" id="devs"></div></div>
+  <div class="cwin" id="cwin">
+  <div class="card chat" id="gwin">
+    <div class="ch-hd">
+      <div class="grow"><b id="chTitle">گفتگوی گروهی</b><div class="hint" id="chSub">کانال و گروه فعلی</div></div>
+      <button class="btn sm" id="pvbtn" hidden><svg class="ic"><use href="#i-mic"/></svg>ویس خصوصی (نگه دار)</button>
+      <div class="faces" id="faces"></div>
+      <input type="search" id="csearch" placeholder="جست‌وجو در پیام‌ها">
+      <button class="ibtn" id="cbell" title="اعلان صوتی"><svg class="ic"><use href="#i-bell"/></svg></button>
+      <button class="ibtn" id="cexp" title="ذخیره گفتگو"><svg class="ic"><use href="#i-down"/></svg></button>
+      <button class="ibtn" id="cclr" title="پاک‌کردن تاریخچه دستگاه"><svg class="ic"><use href="#i-trash"/></svg></button>
+    </div>
+    <div class="convs" id="convs" hidden></div>
+    <div id="log"></div>
+    <div class="empty" id="empty">هنوز پیامی نیست. اولین پیام را بفرست.</div>
+    <div class="strip" id="chips"></div>
+    <div class="emo" id="emo" hidden></div>
+    <div class="comp">
+      <button class="ibtn" id="bemo" title="ایموجی"><svg class="ic"><use href="#i-smile"/></svg></button>
+      <textarea id="cin" rows="1" placeholder="پیام خود را بنویس…" autocomplete="off"></textarea>
+      <div class="cring" id="cring" title="بایت‌های مصرفی"><span class="num" id="cnum">0</span></div>
+      <button class="vbtn" id="gvbtn" aria-label="ویس گروهی (نگه دار)" title="ویس گروهی (نگه دار)"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button class="btn" id="csend" disabled><svg class="ic"><use href="#i-send"/></svg></button>
+    </div>
+  </div>
+  </div>
+  <p class="hint" style="margin-top:8px">حداکثر <b class="num" id="cmaxv">800</b> بایت در هر پیام (حرف انگلیسی ۱ بایت، فارسی ۲ بایت). دستگاه آخرین <b class="num" id="hmaxv">20</b> پیام را در حافظه نگه می‌دارد و پیام جدید جای قدیمی‌ترین را می‌گیرد. گیرنده‌ها باید روی همین کانال و گروه باشند.</p>
+</section>
+
+<!-- ============ پیام‌های سریع ============ -->
+<section class="pg" id="p-quick">
+  <h2 class="ph"><svg class="ic"><use href="#i-bolt"/></svg>پیام‌های سریع</h2>
+  <div class="card" style="margin-bottom:14px">
+    <div class="toolbar"><button class="btn" id="qadd"><svg class="ic"><use href="#i-bolt"/></svg>پیام جدید</button><label class="qtol"><span>ارسال به:</span><select class="qto" id="qtoQ" aria-label="گیرنده"></select></label><input type="search" id="qsearch" placeholder="جست‌وجو"><span class="hint"><b class="num" id="qstat">0</b> پیام ذخیره‌شده. هر پیام تا <b class="num" id="qmaxv">80</b> بایت. پیام‌ها را اضافه، ویرایش یا حذف کن؛ در منوی OLED هم دیده و ارسال می‌شوند.</span></div>
+    <div class="hint" style="margin-bottom:6px">پیش‌نمایش نمایشگر OLED (فقط حروف انگلیسی):</div>
+    <div class="oled" id="oq"><i class="hd">QUICK MESSAGE</i><i>یک خانه را انتخاب کن</i></div>
+  </div>
+  <div class="qgrid" id="qgrid"></div>
+  <div class="empty" id="qempty">هنوز پیامی تعریف نشده. با «پیام جدید» اولین پیام را بساز.</div>
+</section>
+
+<!-- ============ رادیو ============ -->
+<section class="pg" id="p-radio">
+  <h2 class="ph"><svg class="ic"><use href="#i-tower"/></svg>رادیو و صدا</h2>
+  <div class="card" style="margin-bottom:14px">
+    <h3><svg class="ic"><use href="#i-signal"/></svg>نقشه طیف ۲٫۴ گیگاهرتز (روی نمودار بزن تا کانال عوض شود)</h3>
+    <svg id="spec" viewBox="0 0 840 130"></svg>
+    <p class="note">منحنی‌های رنگی کانال‌های وای‌فای ۱ تا ۱۳ هستند. کانال رادیو را از آن‌ها دور نگه دار؛ پیش‌فرض ۷۸ بالاتر از کانال ۱۳ است.</p>
+  </div>
+  <div class="card" id="profcard">
+    <h3><svg class="ic"><use href="#i-users"/></svg>پروفایل من</h3>
+    <div class="prof">
+      <div class="pav" id="pavMe" data-av="0" data-ini="ME"></div>
+      <div class="pinfo"><b id="pName">-</b><span class="pid num" id="pId">ID -</span>
+        <div class="pbtns"><label class="btn sm" for="pfile" style="cursor:pointer">انتخاب عکس</label><input type="file" id="pfile" accept="image/*" hidden><button class="btn ghost sm" id="pdel">حذف عکس</button></div>
+        <p class="note">عکس به اندازه کوچک (حداکثر ۱ کیلوبایت) تبدیل و روی دستگاه ذخیره می‌شود. دستگاه‌های اطراف آن را همراه با نام و شناسه می‌بینند.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fgrid" id="form"></div>
+</section>
+
+<!-- ============ منو ============ -->
+<section class="pg" id="p-menu">
+  <h2 class="ph"><svg class="ic"><use href="#i-grid"/></svg>منوی نمایشگر OLED</h2>
+  <div class="fgrid">
+    <div class="card"><h3>آیتم‌های قابل نمایش</h3><div id="mask"></div></div>
+    <div class="card"><h3>پیش‌نمایش منو (بالا/پایین = حرکت، OK = انتخاب)</h3><div class="mgrid" id="mgrid"></div><p class="note">آیتم‌ها به صورت آیکن روی OLED نمایش داده می‌شوند و هر ۸ آیتم یک صفحه است. گزینه «خروج» همیشه هست.</p></div>
+  </div>
+</section>
+
+<!-- ============ سیستم ============ -->
+<section class="pg" id="p-sys">
+  <h2 class="ph"><svg class="ic"><use href="#i-cpu"/></svg>سیستم</h2>
+  <div class="sysgrid">
+    <div class="card rows"><h3>وضعیت دستگاه</h3>
+      <div class="row"><span><svg class="ic"><use href="#i-wifi"/></svg>آدرس</span><span class="num" id="sIp">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-clock"/></svg>زمان روشن بودن</span><span class="num" id="sUp">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-layers"/></svg>حافظه آزاد</span><span class="num" id="sHeap">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-layers"/></svg>پراکندگی حافظه</span><span class="num" id="sFr">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-cpu"/></svg>پردازنده</span><span class="num" id="sCpu">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-tower"/></svg>ماژول رادیو</span><span id="sChip">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-send"/></svg>صوت ارسال / دریافت</span><span class="num" id="sAud">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-lost"/></svg>بسته‌های افتاده</span><span class="num" id="sLost">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-chat"/></svg>پیام ارسال / دریافت</span><span class="num" id="sTxt">-</span></div>
+      <div class="row"><span><svg class="ic"><use href="#i-cpu"/></svg>نسخه فریمور</span><span class="num" id="sFw">-</span></div>
+    </div>
+      <div class="card"><h3>ظاهر</h3>
+        <div class="sw"><span><svg class="ic"><use href="#i-bell"/></svg>صدای اعلان پیام جدید</span><input type="checkbox" id="oSound"></div>
+        <div class="sw"><span><svg class="ic"><use href="#i-layers"/></svg>حالت شیشه‌ای (روی همه صفحه‌ها و کادرها)</span><input type="checkbox" id="oGlass"></div>
+        <div class="f"><label><span>تارکردن پس‌زمینه (Blur)</span><em class="num" id="blV">27%</em></label><input type="range" id="blR" min="0" max="100" step="1"></div>
+        <div class="f"><label><span>غلظت شیشه</span><em class="num" id="glV">40%</em></label><input type="range" id="glR" min="0" max="100" step="1"></div>
+        <div class="f"><label><span>رنگ تأکیدی</span></label><div class="sws" id="sws"></div><input type="color" id="accCustom" class="clr" aria-label="رنگ دلخواه" title="رنگ دلخواه"></div>
+        <div class="f"><label><span>زبان / Language</span></label><div class="seg" id="langSeg"><button data-l="fa">فارسی</button><button data-l="en">English</button></div></div>
+      </div>
+      <div class="card"><h3><svg class="ic"><use href="#i-sun"/></svg>نمایشگر OLED</h3>
+        <div class="f"><label><span>روشنایی</span><em class="num" id="obV">-</em></label><input type="range" id="obR" min="5" max="100" step="5"></div>
+        <div class="f"><label><span>خاموشی خودکار</span><em class="num" id="otV">-</em></label>
+          <div class="seg" id="otSeg"><button data-v="0">خاموش</button><button data-v="30">30 ثانیه</button><button data-v="60">1 دقیقه</button><button data-v="120">2</button><button data-v="300">5</button><button data-v="600">10 دقیقه</button></div>
+          <input type="range" id="otR" min="30" max="600" step="10" style="margin-top:12px">
+          <p class="note">نمایشگر با فشردن هر کلید، با کلید بیدارکننده (پین TX / GPIO1 به GND) و با دریافت پیام یا صدا خودکار دوباره روشن می‌شود.</p></div>
+      </div>
+      <div class="card" id="audcard"><h3><svg class="ic"><use href="#i-mic"/></svg>میکروفن و پخش صدا</h3>
+        <div class="f"><label><span>حالت صدا</span></label>
+          <div class="seg" id="audMode"><button data-m="device">حالت دیوایس</button><button data-m="phone">فون مود</button></div>
+          <p class="note">حالت دیوایس: میکروفن و پخش صدا از خود دستگاه. فون مود: میکروفن و پخش صدا از طریق همین گوشی یا مرورگر.</p></div>
+        <div class="f"><label><span>وضعیت میکروفن گوشی</span><em id="micSt">-</em></label>
+          <div class="pbtns"><button class="btn sm" id="micTest">فعال‌سازی و تست میکروفن</button><button class="btn ghost sm" id="micRec">ضبط 3 ثانیه و پخش</button></div>
+          <div class="bar mic"><i id="micLvl2"></i></div>
+          <div class="note" id="micHelp" hidden></div></div>
+        <div class="f"><label><span>میکروفن</span></label>
+          <div class="seg" id="micSrc"><button data-s="device">خود دستگاه</button><button data-s="phone">این گوشی</button></div>
+          <select class="qto audsel" id="micDev" hidden aria-label="میکروفن"></select>
+          <div class="bar mic"><i id="micLvl"></i></div></div>
+        <div class="f"><label><span>پخش صدا</span></label>
+          <div class="seg" id="outSrc"><button data-s="device">بلندگوی دستگاه</button><button data-s="phone">این گوشی</button></div>
+          <select class="qto audsel" id="outDev" hidden aria-label="پخش صدا"></select>
+          <div class="pbtns"><button class="btn ghost sm" id="audTest">آزمایش پخش</button></div>
+          <p class="note" id="audNote"></p></div>
+      </div>
+      <div class="card" id="usbcard"><h3><svg class="ic"><use href="#i-cpu"/></svg>اتصال USB</h3>
+        <div class="f"><label><span>حالت USB دستگاه</span><em id="usbSt">-</em></label>
+          <div class="seg" id="usbSeg"><button data-u="0">وای‌فای</button><button data-u="1">USB</button></div>
+          <p class="note">در حالت USB وای‌فای دستگاه خاموش می‌شود و همین صفحه با کابل USB (Web Serial) کار می‌کند. تغییر بعد از راه‌اندازی مجدد اعمال می‌شود. در این حالت بلندگوی خود دستگاه و کلید بیدارکننده (GPIO1 / GPIO3) غیرفعال است و صدا از میکروفن و بلندگوی گوشی یا مرورگر می‌آید. برای برگشت به وای‌فای: از همین صفحه «وای‌فای» را انتخاب کن، یا هنگام روشن‌کردن دستگاه کلید BACK را نگه دار. تنظیم هم لازم نیست: با باز شدن پورت از صفحه، دستگاه ریست می‌شود و USB را در ۱٫۵ ثانیه اول روشن‌شدن خودش تشخیص می‌دهد (فقط برای همان بار).</p></div>
+        <div class="f"><div class="pbtns"><button class="btn sm" id="usbConn">اتصال با کابل USB</button><button class="btn ghost sm" id="appMode" style="display:none">روش اتصال برنامه: USB ↔ وای‌فای</button><button class="btn sm" id="usbConn2">اتصال با WebUSB (اندروید)</button><button class="btn ghost sm" id="usbDisc">قطع ارتباط USB</button></div>
+          <p class="note">برای اتصال با کابل، همین صفحه را به‌صورت فایل محلی (WalkieTalkie_USB.html) یا از یک آدرس HTTPS باز کن؛ از آدرس http://192.168.4.1 مرورگر اجازه Web Serial و میکروفن نمی‌دهد. مرورگر Chrome یا Edge لازم است. در Chrome اندروید پورت سریال برای کابل USB نمایش داده نمی‌شود؛ از دکمه «WebUSB» استفاده کن (چیپ‌های CH340، CP210x، FTDI و CDC پشتیبانی می‌شوند و صفحه باید روی HTTPS یا فایل محلی باشد).</p></div>
+      </div>
+      <div class="card"><h3><svg class="ic"><use href="#i-chat"/></svg>تاریخچه پیام‌ها</h3>
+        <div class="f"><label><span>پیام‌های گروهی</span><em class="num" id="hgV">-</em></label><input type="range" id="hgR" min="1" max="100" step="1"></div>
+        <div class="f"><label><span>پیام‌های خصوصی</span><em class="num" id="hpV">-</em></label><input type="range" id="hpR" min="1" max="100" step="1"></div>
+        <p class="note">گروهی و خصوصی جدا شمارش می‌شوند. وقتی پر شد، قدیمی‌ترین پیام پاک می‌شود. در مجموع حداکثر ۱۰۰ پیام در حافظه می‌ماند؛ اگر حافظه آزاد کم شود، قدیمی‌ترین پیام‌ها زودتر پاک می‌شوند.</p>
+      </div>
+      <div class="card"><h3><svg class="ic"><use href="#i-wifi"/></svg>IP سیستم</h3>
+        <div class="f"><label><span>IP نقطه دسترسی</span><em class="num" id="ipCur">-</em></label>
+          <div class="passw"><input type="text" id="ipIn" class="num" dir="ltr" placeholder="192.168.4.1" autocomplete="off" inputmode="decimal"><button class="btn sm" id="ipSet">اعمال</button></div>
+          <p class="note">پس از تغییر، وای‌فای دستگاه دوباره راه‌اندازی می‌شود. باید دوباره به وای‌فای وصل شوی و آدرس جدید را در مرورگر باز کنی. فقط آدرس‌های خصوصی (192.168.x.x، 10.x.x.x، 172.16 تا 31.x.x) پذیرفته می‌شوند.</p>
+          <div class="pbtns"><button class="btn ghost sm" id="ipDef">192.168.4.1</button><a class="num" id="ipLink" href="#" hidden></a></div></div>
+      </div>
+      <div class="card"><h3>عملیات</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn ghost" id="bReboot"><svg class="ic"><use href="#i-power"/></svg>راه‌اندازی مجدد</button>
+          <button class="btn bad" id="bReset"><svg class="ic"><use href="#i-refresh"/></svg>بازنشانی کارخانه</button>
+        </div>
+      </div>
+  </div>
+</section>
+</main>
+<nav id="nav"></nav>
+<div id="toasts"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ic=n=>'<svg class="ic"><use href="#i-'+n+'"/></svg>';
+const bytes=s=>new TextEncoder().encode(s).length;
+const clip=(s,max)=>{let a=Array.from(s);while(a.length&&bytes(a.join(''))>max)a.pop();return a.join('')};
+const P={g(k,d){try{const v=localStorage.getItem('wk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem('wk_'+k,JSON.stringify(v))}catch(e){}}};
+const PAS=['~9 dBm','~15 dBm','~21 dBm','MAX ~27 dBm'],RATES=['250K','1M','2M'];
+const ACC={cyan:'#35d8ff',sky:'#5ab4ff',blue:'#6f8dff',indigo:'#8f8bff',violet:'#a78bfa',fuchsia:'#e879f9',pink:'#ff6bb5',rose:'#ff6b8a',red:'#ff6b6b',orange:'#ff9a3c',amber:'#ffc23c',yellow:'#f2e04a',lime:'#b4e83c',green:'#3be8a0',emerald:'#34d399',teal:'#2dd4c4'};
+let ws,C={qm:[],mask:2047,cmax:800,qmax:80,hist:20,ch:78,grp:1,rate:1,pa:3,vol:6,mic:2,apch:1,name:''},S=null,devUp=0;
+
+function toast(t,k){const d=el('div','toast '+(k||''),t);$('#toasts').append(d);setTimeout(()=>d.classList.add('out'),2400);setTimeout(()=>d.remove(),2900)}
+function send(s){if(ws&&ws.readyState===1)ws.send(s);else toast('ارتباط با دستگاه قطع است','bad')}
+function accColor(){const a=P.g('acc','cyan');return ACC[a]||(/^#[0-9a-f]{6}$/i.test(a)?a:ACC.cyan)}
+function look(){const r=document.documentElement,c=accColor();r.dataset.theme=P.g('theme','dark');r.style.setProperty('--acc',c);
+  const n=parseInt(c.slice(1),16),l=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255;r.style.setProperty('--acct',l>0.6?'#00141c':'#ffffff');
+  r.style.setProperty('--bl',(P.g('blur',27)*0.3)+'px');
+  const gl=P.g('glass',true),ga=+P.g('glassa',40),dk=P.g('theme','dark')!=='light';r.dataset.glass=gl?'1':'0';
+  r.style.setProperty('--gbg',dk?'rgba(255,255,255,'+(0.02+ga*0.0022).toFixed(3)+')':'rgba(255,255,255,'+(0.25+ga*0.0065).toFixed(3)+')');
+  r.style.setProperty('--gbd',dk?'rgba(255,255,255,.16)':'rgba(15,35,55,.12)')}
+look();
+
+/* ---------- nav ---------- */
+const NAV=[['dash','home','خانه'],['chat','chat','گفتگو'],['quick','bolt','سریع'],['radio','tower','رادیو'],['menu','grid','منو'],['sys','cpu','سیستم']];
+NAV.forEach(([id,i,l])=>{const b=el('button');b.dataset.p=id;b.innerHTML=ic(i)+'<span>'+l+'</span>';if(id==='chat'){const g=el('span','bdg');g.id='bdg';g.hidden=true;b.append(g)}b.onclick=()=>go(id);$('#nav').append(b)});
+let unread=0;
+function go(id){$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));$$('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));P.s('page',id);
+  if(id==='chat'){unread=0;badge();UNR[CUR]=0;for(const k in PW)if(PW[k].open&&!PW[k].min)UNR[k]=0;convSig='';renderConvs();const l=$('#log');l.scrollTop=l.scrollHeight}}
+function badge(){const g=$('#bdg');g.hidden=!unread;g.textContent=unread}
+$('#bTheme').onclick=()=>{P.s('theme',P.g('theme','dark')==='dark'?'light':'dark');look()};
+
+/* ---------- websocket ---------- */
+function connect(){
+  if(TR==='usb'){ws=USBL}else{ws=new WebSocket('ws://'+WSH+'/ws');ws.binaryType='arraybuffer'}
+  ws.onopen=()=>{conn(true);clearChat();audRegister()};
+  ws.onclose=()=>{conn(false);setTimeout(connect,1500)};
+  ws.onmessage=e=>{if(typeof e.data!=='string'){onAudio(e.data);return}let m;try{m=JSON.parse(e.data)}catch(_){return}
+    if(m.t==='st'){onSt(m);onSt2(m);onStUsb(m)}else if(m.t==='cfg')onCfg(m);else if(m.t==='chat')onChat(m);else if(m.t==='cdel')onDel(m);else if(m.t==='cedit')onEdit(m);else if(m.t==='av')onAv(m);else if(m.t==='ign')onIgn(m);else if(m.t==='mic'){if(m.on)micStart();else micStopSoon()}};
+  if(TR==='usb')usbStart(false);
+}
+function conn(on){$('#sub').textContent=on?'متصل':'ارتباط قطع شد…';document.body.classList.toggle('off',!on);
+  if(!on){$('#mode').textContent='قطع';document.body.dataset.mode='idle'}}
+
+/* ---------- USB (Web Serial): same protocol as the web socket, in frames ---------- */
+/* frame: [0xAA][type][len lo][len hi][payload][crc8(type..payload), poly 7]
+   type 0 text | 1 audio to page [seq][samples] | 2 audio from page [samples] | 3 hello [1 new session, 0 keep-alive] */
+const TR=(window.AndroidUsb&&P.g('tr','usb')==='ws')?'ws':(location.protocol==='http:'?'ws':'usb');
+const WSH=location.protocol==='http:'?location.host:P.g('devip','192.168.4.1');   // served by the device -> web socket; local file / https -> USB cable
+const USB={port:null,wr:null,rd:null,up:false,opening:false,hold:false,b:new Uint8Array(0),lastRx:0,ka:null,hs:null,q:Promise.resolve(),pend:0,baud:460800};
+const USBL={readyState:3,onopen:null,onclose:null,onmessage:null,send:x=>usbSend(x),close:()=>{USB.hold=true;usbDown(true)}};
+const crc8=(a,c=0)=>{for(let k=0;k<a.length;k++){c^=a[k];for(let i=0;i<8;i++)c=(c&128)?((c<<1)^7)&255:(c<<1)&255}return c};
+function usbFrame(t,p){const n=p.length,f=new Uint8Array(n+5);f[0]=170;f[1]=t;f[2]=n&255;f[3]=n>>8;f.set(p,4);f[n+4]=crc8(f.subarray(1,n+4));return f}
+function usbWrite(f,drop){const w=USB.wr;if(!w)return;if(drop&&USB.pend>6)return;USB.pend++;USB.q=USB.q.then(()=>w.write(f)).catch(()=>{}).then(()=>{USB.pend--})}
+function usbSend(x){if(typeof x==='string'){const e=new TextEncoder().encode(x);if(e.length>1590){toast('پیام برای ارسال با USB خیلی بلند است','bad');return}usbWrite(usbFrame(0,e))}else if(x&&x[0]===2)usbWrite(usbFrame(2,x.subarray(1)),true)}
+const usbHello=f=>usbWrite(usbFrame(3,new Uint8Array([f?1:0])));
+function usbFeed(v){let b=USB.b;if(b.length){const t=new Uint8Array(b.length+v.length);t.set(b);t.set(v,b.length);b=t}else b=v;
+  let i=0;
+  for(;;){while(i<b.length&&b[i]!==170)i++;if(b.length-i<4)break;
+    const t=b[i+1],n=b[i+2]|(b[i+3]<<8);if(n>8000){i++;continue}
+    if(b.length-i<n+5)break;
+    if(crc8(b.subarray(i+1,i+4+n))!==b[i+4+n]){i++;continue}
+    usbRecv(t,b.subarray(i+4,i+4+n));i+=n+5}
+  USB.b=i<b.length?b.slice(i):new Uint8Array(0)}
+function usbRecv(t,p){USB.lastRx=Date.now();if(!USB.up)usbUp();
+  if(t===0){if(ws.onmessage)ws.onmessage({data:new TextDecoder().decode(p)})}
+  else if(t===1){const a=new Uint8Array(p.length+1);a[0]=1;a.set(p,1);if(ws.onmessage)ws.onmessage({data:a.buffer})}}
+function usbUp(){USB.up=true;USBL.readyState=1;clearInterval(USB.hs);clearInterval(USB.ka);
+  AUD.mic='phone';AUD.out='phone';audUI();       /* over USB the sound always comes from this phone / PC (not saved) */
+  USB.ka=setInterval(()=>{if(Date.now()-USB.lastRx>4000){usbDown(false);return}usbHello(false)},1000);
+  if(USBL.onopen)USBL.onopen()}
+function usbDown(gone){clearInterval(USB.ka);clearInterval(USB.hs);
+  if(USB.up){USB.up=false;USBL.readyState=3;if(USBL.onclose)USBL.onclose()}
+  if(gone)usbRelease();else if(USB.port)USB.hs=setInterval(()=>usbHello(true),500)}
+async function usbRelease(){const p=USB.port,rd=USB.rd,w=USB.wr;USB.port=null;USB.rd=null;USB.wr=null;
+  try{if(w)await w.close()}catch(_){try{w.releaseLock()}catch(_){}}
+  try{if(rd)await rd.cancel()}catch(_){}
+  try{if(p)await p.close()}catch(_){}
+  USB.b=new Uint8Array(0)}
+async function usbReadLoop(port){let rd;try{rd=port.readable.getReader()}catch(e){usbDown(true);return}
+  USB.rd=rd;
+  try{for(;;){const r=await rd.read();if(r.done)break;if(r.value&&r.value.length)usbFeed(r.value)}}catch(e){}
+  try{rd.releaseLock()}catch(_){}
+  if(USB.port===port)usbDown(true)}
+/* ---- WebUSB adapter: Chrome on Android has no Web Serial for USB cables, so talk to the USB-serial chip directly (CH340 / CP210x / FTDI / CDC-ACM) ---- */
+const ANDROID=/Android/i.test(navigator.userAgent);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+class UsbSerial{
+  constructor(dev){this.dev=dev;this.run=false;this.q=[];this.waiter=null;this.kind='';this.itf=0;this.comm=0;this.epIn=0;this.epOut=0;this.inSize=64}
+  getInfo(){return{usbVendorId:this.dev.vendorId,usbProductId:this.dev.productId}}
+  _wake(){const w=this.waiter;this.waiter=null;if(w)w({value:undefined,done:true})}
+  _push(v){const w=this.waiter;this.waiter=null;if(w)w({value:v,done:false});else this.q.push(v)}
+  get readable(){const s=this;return{getReader:()=>({
+    read:()=>new Promise(res=>{if(s.q.length)res({value:s.q.shift(),done:false});else if(!s.run)res({value:undefined,done:true});else s.waiter=res}),
+    cancel:async()=>{s.run=false;s._wake()},releaseLock(){}})}}
+  get writable(){const s=this;return{getWriter:()=>({write:f=>s.dev.transferOut(s.epOut,f),close:async()=>{},releaseLock(){}})}}
+  async ctl(type,recipient,request,value,index,data){
+    const r=await this.dev.controlTransferOut({requestType:type,recipient,request,value,index},data);
+    if(r.status!=='ok')throw new Error('control '+request+' '+r.status)}
+  async chBaud(b){let f=Math.floor(1532620800/b),dv=3;while(f>0xFFF0&&dv>0){f=Math.floor(f/8);dv--}
+    f=0x10000-f;dv|=0x80;
+    await this.ctl('vendor','device',0x9A,0x1312,(f&0xFF00)|dv);await this.ctl('vendor','device',0x9A,0x0F2C,f&0xFF)}
+  ftIdx(){const m=this.dev.deviceVersionMajor;return (m===5||m===7||m===8)?this.itf+1:0}
+  ftBaud(b){
+    const m=this.dev.deviceVersionMajor,H=(m===7||m===8||m===9),frac=[0,3,2,4,1,5,6,7];let enc;
+    if(H){const d=Math.floor(960000000/(b*10));enc=(d>>3)|(frac[d&7]<<14);if(enc===1)enc=0;else if(enc===0x4001)enc=1;enc|=0x20000}
+    else{let best=0,bd=1e18;const d0=Math.floor(24000000/b);
+      for(const t0 of[d0,d0+1]){let t=Math.max(t0,8);if(t>0x1FFFF)t=0x1FFFF;const est=Math.floor((24000000+(t>>1))/t),df=Math.abs(est-b);if(df<bd){bd=df;best=t}}
+      enc=(best>>3)|(frac[best&7]<<14);if(enc===1)enc=0;else if(enc===0x4001)enc=1}
+    let value=enc&0xFFFF,index=(enc>>16)&0xFFFF;
+    if(m===5||m===7||m===8||m===9||m===16)index=(index<<8)|this.ftIdx();
+    return[value,index]}
+  async init(b){
+    const le=new Uint8Array([b&255,(b>>8)&255,(b>>16)&255,(b>>>24)&255]);
+    if(this.kind==='ch34x'){
+      await this.ctl('vendor','device',0xA1,0,0);await this.chBaud(b);
+      await this.ctl('vendor','device',0x9A,0x2518,0xC3);await this.ctl('vendor','device',0xA1,0x501F,0xD90A);await this.chBaud(b);
+    }else if(this.kind==='cp210x'){
+      await this.ctl('vendor','interface',0x00,1,this.itf);await this.ctl('vendor','interface',0x03,0x0800,this.itf);
+      await this.ctl('vendor','interface',0x1E,0,this.itf,le);
+    }else if(this.kind==='ftdi'){
+      const ix=this.ftIdx(),[bv,bi]=this.ftBaud(b);
+      await this.ctl('vendor','device',0,0,ix);                 /* reset */
+      await this.ctl('vendor','device',3,bv,bi);                /* baud rate */
+      await this.ctl('vendor','device',4,8,ix);                 /* 8 data bits, no parity, 1 stop */
+      await this.ctl('vendor','device',2,0,ix);                 /* no flow control */
+      await this.ctl('vendor','device',9,1,ix);                 /* latency timer 1 ms (default 16 ms would delay the audio) */
+    }else{
+      await this.ctl('class','interface',0x20,0,this.comm,new Uint8Array([...le,0,0,8]));
+    }
+    await this.setSignals({dataTerminalReady:false,requestToSend:false})}
+  async setSignals(s){const dtr=!!s.dataTerminalReady,rts=!!s.requestToSend;
+    if(this.kind==='ch34x')await this.ctl('vendor','device',0xA4,(~((dtr?0x20:0)|(rts?0x40:0)))&0xFFFF,0);
+    else if(this.kind==='ftdi')await this.ctl('vendor','device',1,0x0300|(dtr?1:0)|(rts?2:0),this.ftIdx());
+    else if(this.kind==='cp210x')await this.ctl('vendor','interface',0x07,0x0300|(dtr?1:0)|(rts?2:0),this.itf);
+    else await this.ctl('class','interface',0x22,(dtr?1:0)|(rts?2:0),this.comm)}
+  async open({baudRate}){
+    const d=this.dev;await d.open();if(d.configuration===null)await d.selectConfiguration(1);
+    let pick=null;
+    for(const itf of d.configuration.interfaces)for(const al of itf.alternates){
+      const i=al.endpoints.find(e=>e.type==='bulk'&&e.direction==='in'),o=al.endpoints.find(e=>e.type==='bulk'&&e.direction==='out');
+      if(i&&o&&!pick)pick={n:itf.interfaceNumber,alt:al.alternateSetting,cls:al.interfaceClass,i,o}}
+    if(!pick)throw new Error('no bulk endpoints');
+    const comm=d.configuration.interfaces.find(x=>x.alternates.some(a=>a.interfaceClass===2));
+    this.itf=pick.n;this.comm=comm?comm.interfaceNumber:pick.n;
+    await d.claimInterface(pick.n);if(pick.alt)await d.selectAlternateInterface(pick.n,pick.alt);
+    if(comm&&comm.interfaceNumber!==pick.n){try{await d.claimInterface(comm.interfaceNumber)}catch(_){}}
+    this.epIn=pick.i.endpointNumber;this.epOut=pick.o.endpointNumber;this.inSize=Math.max(64,pick.i.packetSize||64);
+    const v=d.vendorId;
+    this.kind=(v===0x1A86&&pick.cls===0xFF)?'ch34x':(v===0x10C4&&pick.cls===0xFF)?'cp210x':(v===0x0403&&pick.cls===0xFF)?'ftdi':(pick.cls===0x0A||comm)?'cdc':'';
+    if(!this.kind)throw new Error('unsupported chip '+v.toString(16)+':'+d.productId.toString(16));
+    await this.init(baudRate);
+    this.run=true;this._pump()}
+  async _pump(){
+    while(this.run){
+      try{const r=await this.dev.transferIn(this.epIn,this.inSize*8);
+        if(r.status==='ok'&&r.data&&r.data.byteLength){
+          const u=new Uint8Array(r.data.buffer,r.data.byteOffset,r.data.byteLength);
+          if(this.kind==='ftdi'){const o=[];for(let i=0;i<u.length;i+=this.inSize)for(let k=i+2;k<Math.min(i+this.inSize,u.length);k++)o.push(u[k]);if(o.length)this._push(Uint8Array.from(o))}
+          else this._push(u)}
+        else if(r.status==='stall')await this.dev.clearHalt('in',this.epIn)}
+      catch(e){break}}
+    this.run=false;this._wake()}
+  async close(){this.run=false;this._wake();try{await this.dev.close()}catch(_){}}
+}
+/* ---- Android app bridge: the APK exposes window.AndroidUsb (usb-serial-for-android) with the same port interface ---- */
+const NATIVE={cur:null};
+class NativeSerial{
+  constructor(){this.q=[];this.waiter=null;this.run=false;this.pOpen=null;this.info={usbVendorId:0,usbProductId:0}}
+  getInfo(){return this.info}
+  _wake(){const w=this.waiter;this.waiter=null;if(w)w({value:undefined,done:true})}
+  _push(v){const w=this.waiter;this.waiter=null;if(w)w({value:v,done:false});else this.q.push(v)}
+  get readable(){const s=this;return{getReader:()=>({
+    read:()=>new Promise(res=>{if(s.q.length)res({value:s.q.shift(),done:false});else if(!s.run)res({value:undefined,done:true});else s.waiter=res}),
+    cancel:async()=>{s.run=false;s._wake()},releaseLock(){}})}}
+  get writable(){return{getWriter:()=>({write:async f=>{let b='';for(let i=0;i<f.length;i+=8192)b+=String.fromCharCode.apply(null,f.subarray(i,i+8192));window.AndroidUsb.write(btoa(b))},close:async()=>{},releaseLock(){}})}}
+  open({baudRate}){NATIVE.cur=this;return new Promise((res,rej)=>{this.pOpen={res,rej};window.AndroidUsb.connect(baudRate)})}
+  async setSignals(s){window.AndroidUsb.signals(!!s.dataTerminalReady,!!s.requestToSend)}
+  async close(){this.run=false;this._wake();try{window.AndroidUsb.close()}catch(_){}}
+}
+window.__usbRx=b=>{const p=NATIVE.cur;if(!p||!p.run)return;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);p._push(u)};
+window.__usbEvt=(t,m)=>{const p=NATIVE.cur;
+  if(t==='open'&&p&&p.pOpen){const v=(m||'').split(':');p.info={usbVendorId:parseInt(v[0],16)||0,usbProductId:parseInt(v[1],16)||0};p.run=true;p.pOpen.res();p.pOpen=null}
+  else if(t==='attach'){setTimeout(()=>usbStart(false),300)}
+  else if(t==='error'||t==='close'){if(p){if(p.pOpen){p.pOpen.rej(new Error(m||'USB'));p.pOpen=null}p.run=false;p._wake()}}};
+const idOf=p=>{const i=p.getInfo();return (i.usbVendorId||0)+':'+(i.usbProductId||0)};
+async function usbStart(manual,mode){
+  if(USB.opening||USB.port||(USB.hold&&!manual))return;
+  const native=!!window.AndroidUsb,useUsb=!native&&(mode?mode==='usb':((ANDROID||!navigator.serial)&&!!navigator.usb));
+  if(!native&&(useUsb?!navigator.usb:!navigator.serial)){conn(false);$('#sub').textContent='این مرورگر Web Serial / WebUSB ندارد (Chrome یا Edge لازم است)';return}
+  USB.opening=true;
+  try{
+    let port=null;const id=P.g('usbid','');
+    if(native){if(manual)USB.hold=false;port=new NativeSerial()}
+    else if(useUsb){
+      let l;
+      if(manual){USB.hold=false;l=[new UsbSerial(await navigator.usb.requestDevice({filters:[]}))]}
+      else l=(await navigator.usb.getDevices()).map(x=>new UsbSerial(x));
+      port=l.find(p=>idOf(p)===id)||l[0]||null}
+    else if(manual){USB.hold=false;port=await navigator.serial.requestPort()}
+    else{const l=await navigator.serial.getPorts();port=l.find(p=>idOf(p)===id)||l[0]||null}
+    if(!port){conn(false);$('#sub').textContent='USB: برای اتصال اینجا را بزن';return}
+    await port.open({baudRate:USB.baud,bufferSize:16384});
+    if(useUsb||native){   /* opening a WebUSB / app device does not reset the board: pulse RTS (auto-reset boards) so it boots into the USB detection window */
+      try{await port.setSignals({dataTerminalReady:false,requestToSend:true});await sleep(120);await port.setSignals({dataTerminalReady:false,requestToSend:false})}catch(_){}}
+    else{try{await port.setSignals({dataTerminalReady:false,requestToSend:false})}catch(_){}}
+    P.s('usbid',idOf(port));
+    USB.port=port;USB.wr=port.writable.getWriter();USB.lastRx=Date.now();USB.b=new Uint8Array(0);
+    $('#sub').textContent='USB: در انتظار دستگاه…';
+    usbHello(true);clearInterval(USB.hs);USB.hs=setInterval(()=>usbHello(true),500);
+    setTimeout(()=>{if(USB.port===port&&!USB.up)$('#sub').textContent='USB: پاسخی نیامد — دکمه RST دستگاه را بزن'},6000);
+    usbReadLoop(port);
+  }catch(e){if(native&&!manual){conn(false);$('#sub').textContent='USB: کابل را وصل کن (یا اینجا را بزن)'}
+    if(manual)toast(e&&e.name==='NotFoundError'?'دستگاهی انتخاب نشد. اگر لیست خالی بود، گوشی برد را نمی‌بیند (کابل / OTG / برق برد را بررسی کن)':'اتصال USB ممکن نشد: '+((e&&e.message)||e),'bad')}
+  finally{USB.opening=false}}
+if(navigator.serial){navigator.serial.addEventListener('disconnect',e=>{if(e.target===USB.port)usbDown(true)});
+  navigator.serial.addEventListener('connect',()=>{if(TR==='usb')setTimeout(()=>usbStart(false),600)})}
+if(navigator.usb){navigator.usb.addEventListener('disconnect',e=>{if(USB.port&&USB.port.dev===e.device)usbDown(true)});
+  navigator.usb.addEventListener('connect',()=>{if(TR==='usb')setTimeout(()=>usbStart(false),600)})}
+function onStUsb(m){if(!('usb' in m))return;const p=m.usbp?1:0;
+  $$('#usbSeg button').forEach(b=>b.classList.toggle('on',(+b.dataset.u)===p));
+  $('#usbSt').textContent=m.usb?(m.uh?'USB فعال · متصل':'USB فعال'):(p?'وای‌فای (USB پس از راه‌اندازی مجدد)':'وای‌فای')}
+$('#usbConn').onclick=()=>{if(TR!=='usb'){toast('برای USB صفحه را از فایل محلی یا HTTPS باز کن','bad');return}usbStart(true)};
+$('#usbConn2').onclick=()=>{if(TR!=='usb'){toast('برای USB صفحه را از فایل محلی یا HTTPS باز کن','bad');return}usbStart(true,'usb')};
+if(window.AndroidUsb){$('#appMode').style.display='';$('#appMode').onclick=()=>{const toWs=TR==='usb';
+  if(toWs){const ip=prompt('آدرس IP دستگاه (وای‌فای):',P.g('devip','192.168.4.1'));if(!ip)return;P.s('devip',ip)}
+  P.s('tr',toWs?'ws':'usb');location.reload()}}
+$('#usbDisc').onclick=()=>{USB.hold=true;usbDown(true)};
+$$('#usbSeg button').forEach(b=>b.onclick=()=>{const v=+b.dataset.u;
+  if(!confirm(v?'حالت USB فعال شود؟ دستگاه راه‌اندازی مجدد می‌شود و وای‌فای خاموش می‌ماند.':'به حالت وای‌فای برگردیم؟ دستگاه راه‌اندازی مجدد می‌شود.'))return;
+  send('set:usb='+v);setTimeout(()=>send('reboot'),500)});
+if(TR==='usb'){$('#sub').style.cursor='pointer';$('#sub').onclick=()=>{if(!USB.up&&!USB.opening)usbStart(true)}}
+
+/* ---------- PTT ---------- */
+let held=false,kp;const ptt=$('#ptt');
+function pDown(e){if(e)e.preventDefault();if(held)return;held=true;ptt.classList.add('down');send('ptt:1');if(audMicPhone())micStart();kp=setInterval(()=>send('ptt:1'),300);if(navigator.vibrate)navigator.vibrate(18)}
+function pUp(){if(!held)return;held=false;clearInterval(kp);send('ptt:0');ptt.classList.remove('down');micStopSoon()}
+ptt.addEventListener('pointerdown',pDown);
+addEventListener('pointerup',pUp);addEventListener('pointercancel',pUp);addEventListener('blur',pUp);
+const typing=t=>{const g=t&&t.tagName;return g==='INPUT'||g==='TEXTAREA'||g==='SELECT'||!!(t&&t.isContentEditable)};
+addEventListener('keydown',e=>{if(e.code!=='Space'||typing(e.target))return;e.preventDefault();if(!e.repeat)pDown(e)});
+addEventListener('keyup',e=>{if(e.code!=='Space'||typing(e.target))return;e.preventDefault();pUp()});
+
+/* ---------- waveform ---------- */
+const wave=Array(110).fill(0);let tgt=0,cur=0,wcol='#8ea3b6';
+setInterval(()=>{cur+=(tgt-cur)*.45;wave.push(cur/100*(.5+Math.random()*.5));wave.shift();drawWave()},60);
+function drawWave(){const c=$('#wave'),x=c.getContext('2d'),w=c.width,h=c.height,n=wave.length,bw=w/n;x.clearRect(0,0,w,h);x.fillStyle=wcol;
+  for(let i=0;i<n;i++){const bh=Math.max(3,wave[i]*(h-6));x.globalAlpha=.25+.75*i/n;x.beginPath();x.roundRect?x.roundRect(i*bw+1,(h-bh)/2,bw-3,bh,3):x.rect(i*bw+1,(h-bh)/2,bw-3,bh);x.fill()}x.globalAlpha=1}
+
+/* ---------- helpers ---------- */
+const fmtUp=s=>{const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+'d ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const ring=(id,p)=>{$('#'+id).style.strokeDashoffset=264*(1-Math.max(0,Math.min(1,p)))};
+const hue=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h};
+function chart(sel,arr,max,col){const c=$(sel),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  x.strokeStyle='rgba(128,150,170,.2)';x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,h*i/4);x.lineTo(w,h*i/4);x.stroke()}
+  if(arr.length<2)return;const n=60,sx=w/(n-1);const pts=arr.map((v,i)=>[(i+n-arr.length)*sx,h-8-Math.min(v,max)/max*(h-18)]);
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');
+  x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.lineTo(pts[pts.length-1][0],h);x.lineTo(pts[0][0],h);x.closePath();x.fillStyle=g;x.fill();
+  x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=col;x.lineWidth=3;x.lineJoin='round';x.stroke()}
+function copyText(s){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(()=>toast('کپی شد'));
+  else{const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{document.execCommand('copy');toast('کپی شد')}catch(e){}t.remove()}}
+let actx;function beep(){if(MUTE)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.12)}catch(e){}}
+
+/* ---------- status ---------- */
+const H={loss:[],heap:[]};
+function onSt(m){S=m;devUp=m.up;
+  document.body.dataset.mode=m.mode;
+  $('#mode').textContent={idle:'آماده',tx:'در حال ارسال',rx:'در حال دریافت'}[m.mode]||m.mode;
+  $('#lcdMode').textContent={idle:'STANDBY',tx:'TRANSMIT',rx:'RECEIVING'}[m.mode]||'';
+  $('#lcdRpd').textContent='CARRIER '+(m.rpd?'●':'○');
+  wcol=m.mode==='tx'?'#ffb020':m.mode==='rx'?'#3be8a0':'#6c8196';tgt=m.mode==='tx'?m.tl:m.mode==='rx'?m.rl:0;
+  const q=m.rxp?Math.max(0,100-m.loss/10):null;$('#vQ').textContent=q==null?'-':q.toFixed(0)+'%';ring('rQ',q==null?0:q/100);
+  $('#tTx').textContent=m.txp;$('#tRx').textContent=m.rxp;$('#tLost').textContent=m.lost;$('#tPeers').textContent=m.peers.length;$('#tCli').textContent=m.cli;$('#tMsg').textContent=m.hn;
+  $('#tHeap').textContent=(m.heap/1024).toFixed(1)+'K';$('#tUp').textContent=fmtUp(m.up);
+  $('#sIp').textContent=m.ip;$('#sUp').textContent=fmtUp(m.up);$('#sHeap').textContent=(m.heap/1024).toFixed(1)+' KB';$('#sFr').textContent=m.fr+'%';
+  $('#sCpu').textContent=m.cpu+' MHz';$('#sChip').textContent=m.chip?'متصل':'پیدا نشد! سیم‌کشی را بررسی کن';
+  $('#sAud').textContent=m.txp+' / '+m.rxp;$('#sLost').textContent=m.lost+' ('+(m.loss/10).toFixed(1)+'%)';$('#sTxt').textContent=m.txt+' / '+m.rxt;$('#sFw').textContent=m.fw;
+  H.loss.push(m.loss/10);H.heap.push(m.heap/1024);for(const k in H)if(H[k].length>60)H[k].shift();
+  chart('#cLoss',H.loss,20,'#ffb020');chart('#cHeap',H.heap,60,'#35d8ff');
+  const f=$('#faces');f.textContent='';m.peers.slice(0,5).forEach(p=>{const a=mkAv(p.id,p.n);a.title=p.n;f.append(a)});
+  $('#chSub').textContent=m.peers.length?m.peers.length+' دستگاه آنلاین':'کسی آنلاین نیست';
+}
+
+/* ---------- spectrum ---------- */
+function buildSpec(){const s=$('#spec');let h='';
+  h+='<g stroke="rgba(128,150,170,.25)">';for(let i=0;i<=8;i++){const x=i*105;h+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="100"/>'}h+='</g>';
+  for(let i=0;i<=8;i++)h+='<text x="'+(i*105)+'" y="10" text-anchor="'+(i==0?'start':i==8?'end':'middle')+'">'+(2400+i*10.5).toFixed(0)+'</text>';
+  for(let c=1;c<=13;c++){const mid=12+5*(c-1),x1=(mid-11)*10,x2=(mid+11)*10;
+    h+='<path class="wf" data-c="'+c+'" d="M'+x1+' 100C'+(x1+70)+' 24 '+(x2-70)+' 24 '+x2+' 100Z" fill="rgba(128,150,170,.14)" stroke="rgba(128,150,170,.45)"/>';
+    h+='<text x="'+(mid*10)+'" y="118" text-anchor="middle">'+c+'</text>'}
+  h+='<g id="mk"><line x1="0" y1="14" x2="0" y2="100" stroke="#ffb020" stroke-width="3"/><path d="M-8 14h16l-8 10z" fill="#ffb020"/><text id="mkt" x="0" y="128" text-anchor="middle" style="fill:#ffb020;font-weight:700"></text></g>';
+  s.innerHTML=h;
+  s.addEventListener('click',e=>{const r=s.getBoundingClientRect();let ch=Math.floor((e.clientX-r.left)/r.width*84);ch=Math.max(0,Math.min(83,ch));C.ch=ch;updSpec();send('set:ch='+ch)})}
+function updSpec(){$('#mk').setAttribute('transform','translate('+(C.ch*10+5)+',0)');$('#mkt').textContent='CH'+C.ch+' · '+(2400+C.ch)+' MHz';
+  $$('#spec .wf').forEach(p=>{const on=+p.dataset.c===C.apch;p.setAttribute('fill',on?'rgba(53,216,255,.22)':'rgba(128,150,170,.14)');p.setAttribute('stroke',on?'#35d8ff':'rgba(128,150,170,.45)')})}
+
+/* ---------- settings form ---------- */
+const GROUPS=[
+ ['دستگاه','cpu',[{k:'name',l:'نام دستگاه',t:'text',max:12},{k:'beacon',l:'اعلام حضور به دیگران',t:'sw',d:'هر چند ثانیه یک‌بار نام دستگاه برای بقیه فرستاده می‌شود.'}]],
+ ['رادیو','tower',[{k:'ch',l:'کانال رادیویی',t:'range',min:0,max:83,fmt:v=>(2400+ +v)+' MHz'},{k:'grp',l:'شناسه گروه (همه باید یکسان باشند)',t:'num',min:0,max:255},{k:'rate',l:'سرعت داده',t:'seg',o:['250K (برد بلند)','1M','2M (سریع)']},{k:'pa',l:'توان فرستنده',t:'seg',o:PAS,d:'حداکثر توان پیش‌فرض است. توان واقعی به تغذیه و آنتن بستگی دارد.'}]],
+ ['صدا','vol',[{k:'vol',l:'ولوم',t:'range',min:0,max:10},{k:'mic',l:'گین میکروفون',t:'range',min:1,max:8}]],
+ ['وای‌فای','wifi',[{k:'wifi',l:'نقطه دسترسی وای‌فای',t:'sw',d:'خاموش‌کردن وای‌فای کیفیت صدا را بهتر می‌کند. روشن‌کردن دوباره از منوی دستگاه است.'},{k:'apch',l:'کانال وای‌فای (۱ تا ۱۳)',t:'num',min:1,max:13},{k:'appass',l:'رمز وای‌فای (حداقل ۸ حرف)',t:'pass',max:16}]]
+];
+const pend={};function setK(k,v){clearTimeout(pend[k]);pend[k]=setTimeout(()=>send('set:'+k+'='+v),220)}
+const els={};
+function rp(inp){const mn=+inp.min,mx=+inp.max;inp.style.setProperty('--p',((inp.value-mn)/(mx-mn)*100)+'%')}
+function buildForm(){const root=$('#form');
+  GROUPS.forEach(([gt,gi,fs])=>{const card=el('div','card');const h=el('h3');h.innerHTML=ic(gi)+gt;card.append(h);
+    fs.forEach(f=>{const d=el('div',f.t==='sw'?'sw':'f');const lab=el('label');const nm=el('span','',f.l);const val=el('em','num');lab.append(nm,val);let inp;
+      if(f.t==='range'||f.t==='num'||f.t==='text'||f.t==='pass'){
+        inp=document.createElement('input');inp.type=f.t==='range'?'range':f.t==='num'?'number':f.t==='pass'?'password':'text';
+        if(f.min!=null){inp.min=f.min;inp.max=f.max}if(f.t==='text'||f.t==='pass')inp.maxLength=f.max;
+        inp.addEventListener('input',()=>{val.textContent=f.fmt?f.fmt(inp.value):(f.t==='range'?inp.value:'');if(f.t==='range')rp(inp);
+          if(f.t==='pass'&&inp.value.length<8)return;if(f.k==='ch'){C.ch=+inp.value;updSpec()}setK(f.k,inp.value)});
+        if(f.t==='pass'){const w=el('div','passw');const b=el('button','btn ghost sm','نمایش');b.onclick=()=>{inp.type=inp.type==='password'?'text':'password';b.textContent=inp.type==='password'?'نمایش':'پنهان'};w.append(inp,b);d.append(lab,w)}else d.append(lab,inp);
+      }else if(f.t==='seg'){inp=el('div','seg');f.o.forEach((o,i)=>{const b=el('button','',o);b.onclick=()=>{send('set:'+f.k+'='+i);$$('button',inp).forEach((x,j)=>x.classList.toggle('on',i===j))};inp.append(b)});d.append(lab,inp)}
+      else{inp=document.createElement('input');inp.type='checkbox';
+        inp.addEventListener('change',()=>{if(f.k==='wifi'&&!inp.checked&&!confirm('با خاموش‌شدن وای‌فای ارتباط این صفحه قطع می‌شود. ادامه؟')){inp.checked=true;return}send('set:'+f.k+'='+(inp.checked?1:0))});
+        const sp=el('span');sp.append(nm);d.append(sp,inp);lab.remove()}
+      if(f.d){const n=el('p','note',f.d);d.append(n)}
+      card.append(d);els[f.k]={inp,val,f}});
+    root.append(card)})}
+
+/* ---------- quick messages ---------- */
+function oledQ(text,n){const o=$('#oq');o.textContent='';const hd=el('i','hd','QUICK MESSAGE  #'+n);o.append(hd);
+  const a=text.replace(/[^\x20-\x7e]/g,'?');if(!a){o.append(el('i','','(empty)'));return}
+  let line='';a.split(' ').forEach(w=>{if((line+' '+w).trim().length>23){o.append(el('i','',line.trim()));line=w}else line+=' '+w});o.append(el('i','',line.trim()))}
+const QOPEN=new Set(),QC={};
+const qn=()=>C.qn||(C.qm&&C.qm.length)||28;
+function mkQ(i){const c=el('div','qcard');c.dataset.i=i;
+  const hd=el('div','qh');hd.append(el('span','qn num',String(i+1)),el('span','qs','جدید'));
+  const ta=document.createElement('textarea');ta.rows=3;ta.placeholder='متن پیام…';
+  const ft=el('div','qf');const cnt=el('span','qc num','0/80');
+  const bs=el('button','btn sm');bs.innerHTML=ic('send')+'ارسال';bs.disabled=true;
+  const bd=el('button','btn ghost sm');bd.innerHTML=ic('trash')+'حذف';
+  ft.append(cnt,bd,bs);c.append(hd,ta,ft);
+  const cur=()=>((C.qm&&C.qm[i])||'');let tm;
+  const save=()=>{clearTimeout(tm);c._dirty=false;if(ta.value===cur())return;send('qm:'+i+'='+ta.value)};
+  const qs=hd.lastChild;
+  const upd=()=>{cnt.textContent=bytes(ta.value)+'/'+(C.qmax||80);bs.disabled=!ta.value.trim();c.classList.toggle('hasv',!!ta.value);qs.textContent=ta.value?'در منوی OLED':'جدید'};
+  c._upd=upd;c._ta=ta;
+  ta.addEventListener('input',()=>{const v=clip(ta.value,C.qmax||80);if(v!==ta.value)ta.value=v;c._dirty=true;upd();oledQ(v,i+1);clearTimeout(tm);tm=setTimeout(save,600)});
+  ta.addEventListener('focus',()=>oledQ(ta.value,i+1));ta.addEventListener('blur',save);
+  bs.onclick=()=>{save();sendQuickTo(i,QTO)};
+  bd.onclick=()=>{if(ta.value&&!confirm('این پیام حذف شود؟'))return;clearTimeout(tm);c._dirty=false;QOPEN.delete(i);
+    if(cur()){send('qm:'+i+'=');if(C.qm)C.qm[i]=''}c.remove();delete QC[i];syncQuick();toast('پیام حذف شد')};
+  return c}
+function buildQuick(){
+  $('#qadd').onclick=()=>{const n=qn();let i=-1;for(let k=0;k<n;k++){if(!(C.qm&&C.qm[k])&&!QOPEN.has(k)){i=k;break}}
+    if(i<0){toast('هر '+n+' خانه پر است. یک پیام را حذف کن.','bad');return}
+    QOPEN.add(i);syncQuick();const c=QC[i];if(c){c._ta.focus();c.scrollIntoView({block:'center',behavior:'smooth'})}};
+  $('#qsearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();$$('.qcard').forEach(c=>c.hidden=!!q&&!c._ta.value.toLowerCase().includes(q)&&!String(+c.dataset.i+1).includes(q))})}
+function syncQuick(){const n=qn(),root=$('#qgrid');
+  for(let i=0;i<n;i++){const v=(C.qm&&C.qm[i])||'';
+    if(v||QOPEN.has(i)){let c=QC[i];
+      if(!c){c=mkQ(i);QC[i]=c;const nx=$$('#qgrid .qcard').find(x=>+x.dataset.i>i);nx?root.insertBefore(c,nx):root.append(c)}
+      if(document.activeElement!==c._ta&&!c._dirty){c._ta.value=v;c._upd()}}
+    else if(QC[i]){QC[i].remove();delete QC[i]}}
+  let used=0;for(let i=0;i<n;i++)if(C.qm&&C.qm[i])used++;
+  $('#qstat').textContent=used+'/'+n;$('#qempty').hidden=!!root.childElementCount;
+  const cr=$('#chips');cr.textContent='';(C.qm||[]).forEach((t,i)=>{if(!t)return;const b=el('button','chip',(i+1)+'. '+t);b.title=t;b.onclick=()=>sendQuickTo(i,CUR);cr.append(b)});cr.hidden=!cr.childElementCount;renderPWq()}
+
+/* ---------- menu page ---------- */
+const MN=[['tower','کانال','Channel'],['users','گروه','Group'],['bolt','سرعت داده','Data rate'],['signal','توان فرستنده','TX power'],['vol','ولوم','Volume'],['mic','گین میکروفون','Mic gain'],['chat','پیام‌های سریع','Quick msgs'],['mail','پیام‌های دریافتی','Messages'],['wifi','وای‌فای','Wi-Fi AP'],['radar','Beacon','Beacon'],['refresh','بازنشانی','Reset'],['target','ویس (گروهی / خصوصی)','Voice'],['sun','روشنایی نمایشگر','Brightness'],['clock','خاموشی خودکار','Auto-off']];
+const maskOn=i=>i>=11?!(C.mask>>i&1):!!(C.mask>>i&1);   // bit 11 is stored inverted (1 = hidden)
+function buildMask(){const r=$('#mask');MN.forEach((m,i)=>{const l=el('label','sw');const s=el('span');s.innerHTML=ic(m[0])+m[1];const c=document.createElement('input');c.type='checkbox';c.dataset.i=i;
+  c.addEventListener('change',()=>{let k=0;$$('#mask input').forEach(x=>{const i=+x.dataset.i;if(i>=11?!x.checked:x.checked)k|=1<<i});C.mask=k;send('mask:'+k);prevMenu()});l.append(s,c);r.append(l)})}
+function prevMenu(){const g=$('#mgrid');g.textContent='';let first=true;
+  const add=(ico,t)=>{const d=el('div','mt'+(first?' sel':''));first=false;d.innerHTML=ic(ico)+t;g.append(d)};
+  MN.forEach((m,i)=>{if(maskOn(i))add(m[0],m[2])});add('exit','Exit')}
+function syncMenu(){$$('#mask input').forEach(x=>x.checked=maskOn(+x.dataset.i));prevMenu()}
+
+/* ---------- config ---------- */
+function onCfg(m){C=m;$('#title').textContent=m.name;
+  $('#cmaxv').textContent=m.cmax;$('#qmaxv').textContent=m.qmax;$('#hmaxv').textContent=m.hist;
+  GROUPS.forEach(g=>g[2].forEach(f=>{const e=els[f.k];if(!e||document.activeElement===e.inp)return;const v=m[f.k];
+    if(f.t==='seg')$$('button',e.inp).forEach((b,i)=>b.classList.toggle('on',i===v));
+    else if(f.t==='sw')e.inp.checked=!!v;
+    else{e.inp.value=v;e.val.textContent=f.fmt?f.fmt(v):(f.t==='range'?v:'');if(f.t==='range')rp(e.inp)}}));
+  $('#lcdF').textContent=(2400+m.ch)+'.000';$('#lcdCh').textContent=m.ch;lcdChan(m.ch);$('#lcdGrp').textContent=m.grp;$('#lcdPa').textContent=PAS[m.pa].replace('~','');$('#lcdRate').textContent=RATES[m.rate];
+  $('#ipCur').textContent=m.apip||'-';if(document.activeElement!==$('#ipIn'))$('#ipIn').value=m.apip||'';
+  syncSys(m);MUTE=!!m.mu;updMute();
+  $('#vV').textContent=m.vol;ring('rV',m.vol/10);$('#vM').textContent='x'+m.mic;ring('rM',m.mic/8);
+  updSpec();syncQuick();syncMenu();checkLen()}
+$$('.stp button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,mn=k==='mic'?1:0,mx=k==='mic'?8:10;const v=Math.max(mn,Math.min(mx,C[k]+ +b.dataset.d));send('set:'+k+'='+v)});
+
+/* ---------- chat ---------- */
+const LOG=[];let pq=[],soundOn=P.g('sound',true);
+const fmtT=d=>d.toLocaleTimeString(LANG==='en'?'en-GB':'fa-IR',{hour:'2-digit',minute:'2-digit'});
+const mdate=m=>new Date(Date.now()-((m.ts!=null&&devUp)?Math.max(0,devUp-m.ts):0)*1000);
+function clearChat(){$('#log').textContent='';LOG.length=0;pq=[];for(const k in NODES)delete NODES[k];for(const k in PW)PW[k].log.textContent='';$('#empty').hidden=false}
+const NODES={};const nkey=(sid,mid)=>sid+':'+mid;
+function saveQuick(text){const mx=C.qmax||80;if(bytes(text)>mx){toast('بیشتر از '+mx+' بایت است','bad');return}
+  const n=qn();let i=-1;for(let k=0;k<n;k++){if(!(C.qm&&C.qm[k])&&!QOPEN.has(k)){i=k;break}}
+  if(i<0){toast('هر '+n+' خانه پر است','bad');return}send('qm:'+i+'='+text);toast('در خانه '+(i+1)+' ذخیره شد')}
+function startEdit(row){if(!row.dataset.mid){toast('هنوز ارسال نشده','bad');return}if(row._eb)return;
+  const eb=el('div','ebox');const ta=document.createElement('textarea');ta.value=row._text;ta.rows=3;
+  const bar=el('div','acts');bar.style.display='flex';
+  const ok=el('button','btn sm');ok.innerHTML=ic('check')+'ذخیره';const no=el('button','btn ghost sm','انصراف');const cn=el('span','hint num');
+  const chk=()=>{const n=bytes(ta.value),mx=C.cmax||800;cn.textContent=n+'/'+mx;ok.disabled=!ta.value.trim()||n>mx};
+  ta.addEventListener('input',chk);chk();
+  const close=()=>{eb.remove();row._eb=null;row._t.hidden=false};
+  ok.onclick=ev=>{ev.stopPropagation();const v=ta.value.trim();if(!v)return;if(v!==row._text){send('cedit:'+row.dataset.mid+'='+v);toast('در حال اصلاح روی همه دستگاه‌ها…')}close()};
+  no.onclick=ev=>{ev.stopPropagation();close()};eb.onclick=ev=>ev.stopPropagation();
+  bar.append(ok,no,cn);eb.append(ta,bar);row._t.after(eb);row._t.hidden=true;row._eb=eb;ta.focus()}
+function delMsg(row){if(!row.dataset.mid){toast('هنوز ارسال نشده','bad');return}
+  if(!confirm('این پیام از همه دستگاه‌های متصل هم حذف شود؟'))return;row.style.opacity='.5';send('cdel:'+row.dataset.mid);toast('در حال حذف از همه دستگاه‌ها…')}
+function mkMsg(m,pending){const tx=m.dir==='tx',who=tx?'من':(m.from||'?');
+  const row=el('div','msg '+(tx?'tx':'rx')+(pending?' pending':''));row._text=m.text;row.dataset.pe=m.pe||0;if(m.pe)row.classList.add('priv');
+  if(m.mid!=null){row.dataset.sid=m.sid;row.dataset.mid=m.mid}
+  const av=mkAv(tx?(S?S.me:0):(m.sid||0),tx?(C.name||'من'):who);
+  const b=el('div','bub');const hd=el('div','who');const tm=el('time','',fmtT(mdate(m)));hd.append(el('b','',who),tm);
+  const t=el('div','txt',m.text);const long=m.text.length>360;if(long)t.classList.add('clamp');
+  const meta=el('div','meta');const st=el('span','st');st.innerHTML=tx?(pending?ic('clock')+'در حال ارسال…':ic('check')+'ارسال شد'):'';
+  const ed=el('span','ed','ویرایش شد');ed.hidden=!m.ed;const sz=el('span','num',bytes(m.text)+' B');meta.append(st,ed,sz);
+  const acts=el('div','acts');
+  const A=[['copy','کپی',()=>copyText(row._text)],['reply','استفاده در پیام جدید',()=>{const ta=$('#cin');ta.value=clip(row._text,C.cmax||800);ta.dispatchEvent(new Event('input'));ta.focus()}],['save','ذخیره در پیام‌های سریع',()=>saveQuick(row._text)]];
+  if(tx)A.push(['edit','ویرایش',()=>startEdit(row)],['trash','حذف',()=>delMsg(row)]);
+  A.forEach(([i,l,f])=>{const bt=el('button','abtn');bt.innerHTML=ic(i)+l;bt.onclick=ev=>{ev.stopPropagation();f()};acts.append(bt)});
+  b.append(hd,t);if(long){const mo=el('button','more','نمایش کامل');mo.onclick=ev=>{ev.stopPropagation();const c=t.classList.toggle('clamp');mo.textContent=c?'نمایش کامل':'کمتر'};b.append(mo)}
+  b.append(meta,acts);b.onclick=()=>{if(String(getSelection()))return;row.classList.toggle('open')};
+  row.append(av,b);row._t=t;row._st=st;row._tm=tm;row._ed=ed;row._sz=sz;return row}
+function addNode(n,m){const l=m.pe?pwGet(m.pe).log:$('#log');const near=l.scrollHeight-l.scrollTop-l.clientHeight<140;l.append(n);if(!m.pe)vis(n);while(l.childElementCount>130)l.firstChild.remove();$('#empty').hidden=true;
+  const lg={dir:m.dir,from:m.dir==='tx'?(C.name||'من'):m.from,text:m.text,t:mdate(m)};LOG.push(lg);n._log=lg;if(near||m.dir==='tx')l.scrollTop=l.scrollHeight}
+function onChat(m){const tx=m.dir==='tx';const pe0=m.pe||0;if(pe0){CONVS.add(pe0);if(!tx&&m.from)remember(pe0,m.from);convSig=''}
+  if(tx){const i=pq.findIndex(p=>p.text===m.text&&(p.pe||0)===pe0);if(i>=0){const p=pq.splice(i,1)[0],n=p.node;n.classList.remove('pending');n._st.innerHTML=ic('check')+'ارسال شد';n._tm.textContent=fmtT(mdate(m));
+    if(m.mid!=null){n.dataset.sid=m.sid;n.dataset.mid=m.mid;NODES[nkey(m.sid,m.mid)]=n}return}}
+  const n=mkMsg(m,false);addNode(n,m);if(m.mid!=null)NODES[nkey(m.sid,m.mid)]=n;if(pe0&&devUp-m.ts<=2)pwOpen(pe0);
+  if(!tx&&devUp-m.ts<=2){if(!$('#p-chat').classList.contains('on')){unread++;badge()}if(!pwSeen(pe0)){UNR[pe0]=(UNR[pe0]||0)+1;renderConvs()}if(!MUTE){if(soundOn)beep();if(navigator.vibrate)navigator.vibrate([40,40,40]);toast((pe0?'خصوصی · ':'')+(m.from||'')+': '+m.text.slice(0,40))}}}
+function onDel(m){const k=nkey(m.sid,m.mid),n=NODES[k];if(!n)return;delete NODES[k];
+  if(n._log){const i=LOG.indexOf(n._log);if(i>=0)LOG.splice(i,1)}n.remove();$('#empty').hidden=!!$('#log').childElementCount}
+function onEdit(m){const n=NODES[nkey(m.sid,m.mid)];if(!n)return;n._text=m.text;n._t.textContent=m.text;n._t.classList.toggle('clamp',m.text.length>360);
+  n._ed.hidden=false;n._sz.textContent=bytes(m.text)+' B';if(n._log)n._log.text=m.text;if(n._eb){n._eb.remove();n._eb=null;n._t.hidden=false}}
+function sendChat(){const ta=$('#cin');const v=ta.value.trim();if(!v||bytes(v)>(C.cmax||800))return;
+  const m={dir:'tx',from:'',text:v,ts:devUp,pe:CUR};const n=mkMsg(m,true);addNode(n,m);pq.push({text:v,node:n});
+  setTimeout(()=>{const i=pq.findIndex(p=>p.node===n);if(i>=0){pq.splice(i,1);n._st.innerHTML=ic('clock')+'تأیید نشد'}},20000);
+  send(CUR?('pchat:'+CUR+':'+v):('chat:'+v));ta.value='';ta.dispatchEvent(new Event('input'))}
+function checkLen(){const ta=$('#cin'),n=bytes(ta.value),mx=C.cmax||800;$('#cnum').textContent=n;const r=$('#cring');r.style.setProperty('--p',Math.min(100,n/mx*100));r.classList.toggle('over',n>mx);$('#csend').disabled=!ta.value.trim()||n>mx}
+const cin=$('#cin');
+cin.addEventListener('input',()=>{cin.style.height='auto';cin.style.height=Math.min(140,cin.scrollHeight)+'px';checkLen()});
+cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();sendChat()}});
+$('#csend').onclick=sendChat;
+const EMO='😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖 👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖖 👋 🤝 🙏 👏 🙌 👐 🤲 💪 ✍️ ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 💕 💖 💗 💘 💯 🔥 ⭐ 🌟 ✨ ⚡ 💥 💫 🎉 🎊 🎁 🏆 ✅ ❌ ⚠️ 🚨 ⛔ 🚫 ❓ ❗ ℹ️ 🆘 🆗 🆙 🔔 🔕 📍 🧭 🗺️ 🚩 🏁 🛑 📡 📻 🎙️ 🔊 🔇 🔋 📶 📞 📱 💬 📢 📣 🕒 ⏰ ⌛ 👀 🚗 🚙 🚌 🚓 🚑 🚒 🏠 🏢 ⛽ 🌧️ ☀️ 🌙 ⛅ ❄️ 🌊 🍕 🍔 ☕ 🍺 🎵'.split(' ');
+EMO.forEach(e=>{const b=el('button','',e);b.onclick=()=>{const p=cin.selectionStart||cin.value.length;cin.value=cin.value.slice(0,p)+e+cin.value.slice(p);cin.dispatchEvent(new Event('input'));cin.focus()};$('#emo').append(b)});
+$('#bemo').onclick=()=>{$('#emo').hidden=!$('#emo').hidden};
+$('#csearch').addEventListener('input',()=>refilter());
+$('#cbell').style.opacity=soundOn?1:.4;
+$('#cbell').onclick=()=>{soundOn=!soundOn;P.s('sound',soundOn);$('#cbell').style.opacity=soundOn?1:.4;$('#oSound').checked=soundOn;if(soundOn)beep()};
+$('#cexp').onclick=()=>{if(!LOG.length){toast('گفتگویی برای ذخیره نیست');return}const txt=LOG.map(l=>'['+l.t.toLocaleString(LANG==='en'?'en-GB':'fa-IR')+'] '+l.from+': '+l.text).join('\n');
+  const b=new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='walkie-chat.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('#cclr').onclick=()=>{if(confirm('تاریخچه پیام‌های ذخیره‌شده روی دستگاه پاک شود؟')){send('hclear');clearChat()}};
+
+/* ---------- system ---------- */
+$('#oSound').checked=soundOn;$('#oSound').onchange=e=>{soundOn=e.target.checked;P.s('sound',soundOn);$('#cbell').style.opacity=soundOn?1:.4};
+Object.entries(ACC).forEach(([k,c])=>{const b=el('button');b.style.setProperty('--c',c);b.setAttribute('aria-label',k);b.classList.toggle('on',P.g('acc','cyan')===k);b.onclick=()=>{P.s('acc',k);look();$('#accCustom').value=accColor();$$('#sws button').forEach(x=>x.classList.toggle('on',x===b))};$('#sws').append(b)});
+$('#accCustom').value=accColor();$('#accCustom').addEventListener('input',e=>{P.s('acc',e.target.value);look();$$('#sws button').forEach(x=>x.classList.remove('on'))});
+{const gs=$('#oGlass'),gr=$('#glR');gs.checked=P.g('glass',true);gr.value=P.g('glassa',40);rp(gr);$('#glV').textContent=gr.value+'%';gs.onchange=()=>{P.s('glass',gs.checked);look()};gr.addEventListener('input',()=>{P.s('glassa',+gr.value);$('#glV').textContent=gr.value+'%';rp(gr);look()})}
+{const bl=$('#blR');bl.value=P.g('blur',27);rp(bl);$('#blV').textContent=bl.value+'%';bl.addEventListener('input',()=>{P.s('blur',+bl.value);look();$('#blV').textContent=bl.value+'%';rp(bl)})}
+$('#bReboot').onclick=()=>{if(confirm('دستگاه راه‌اندازی مجدد شود؟'))send('reboot')};
+$('#bReset').onclick=()=>{if(confirm('همه تنظیمات، پیام‌های سریع و تاریخچه به پیش‌فرض برگردد؟'))send('reset')};
+
+/* ---------- اتصال رادیو / دستگاه‌های اطراف / چت خصوصی / ویس خصوصی ---------- */
+let CUR=0,convSig='',devSig='';const UNR={},KNOWN=P.g('known',{}),CONVS=new Set(),PEERS={};
+const devName=id=>(PEERS[id]&&PEERS[id].n)||KNOWN[id]||('ID '+id);
+function remember(id,n){if(id&&n&&KNOWN[id]!==n){KNOWN[id]=n;P.s('known',KNOWN)}}
+function vis(n){const q=$('#csearch').value.trim().toLowerCase();n.hidden=(+n.dataset.pe)!==CUR||(!!q&&!n._t.textContent.toLowerCase().includes(q))}
+function refilter(){$$('#log .msg').forEach(vis)}
+function setStep(id,ok){$('#'+id).classList.toggle('ok',!!ok)}
+function renderRf(m){
+  const hear=m.peers.length>0||(m.rxa>=0&&m.rxa<20000);const st=!m.chip?'bad':hear?'ok':'wait';
+  $('#rfcard').dataset.s=st;$('#rfDot').className='rf-dot '+st;
+  $('#rfT1').textContent=!m.chip?'ماژول رادیو شناسایی نشد':hear?'متصل':'ماژول آماده است، در انتظار دستگاه دیگر';
+  $('#rfT2').textContent=!m.chip?'سیم‌کشی SPI، تغذیه و آنتن را بررسی کن.':hear?(m.peers.length+' دستگاه روی کانال '+C.ch+' و گروه '+C.grp+' شنیده می‌شود'):('کانال '+C.ch+' · گروه '+C.grp+' · دستگاه دیگر باید همین مقادیر را داشته باشد');
+  $('#rfPill').textContent=!m.chip?'خطا':hear?m.peers.length+' دستگاه':'اسکن…';
+  setStep('rs1',m.chip);setStep('rs2',m.chip);setStep('rs3',hear);
+  const q=m.rxp?Math.max(0,100-m.loss/10):(hear?80:0);const lit=!m.chip?0:Math.ceil(q/20);
+  $$('#rfBars i').forEach((b,i)=>b.classList.toggle('on',i<lit));
+  $('#rfQ').textContent=m.rxp?q.toFixed(0)+'%':'-';
+  $('#rfLast').textContent=m.rxa<0?'هنوز چیزی دریافت نشده':(m.rxa<1500?'اکنون':Math.round(m.rxa/1000)+' ثانیه پیش');
+  $('#rfId').textContent=m.me;$('#rfCar').textContent=m.rpd?'سیگنال در هوا':'ندارد';
+  updRadar(m)}
+function subDefault(){const sub=$('#chSub');
+  if(!CUR)sub.textContent=S&&S.peers.length?S.peers.length+' دستگاه آنلاین':'کسی آنلاین نیست';
+  else sub.textContent=PEERS[CUR]?'آنلاین':'آفلاین؛ پیام ممکن است نرسد'}
+function renderConvs(){const root=$('#convs');
+  const ids=[...new Set([...CONVS,...Object.keys(PEERS).map(Number)])].sort((a,b)=>a-b);
+  const sig=CUR+'|'+(UNR[0]||0)+'|'+ids.map(i=>i+':'+(UNR[i]||0)+':'+devName(i)+':'+(PEERS[i]?1:0)).join(',');
+  if(sig===convSig)return;convSig=sig;root.textContent='';
+  const mk=(id,label,on)=>{const b=el('button','cv'+(id===CUR?' on':'')+(on?'':' off'));b.append(el('span','',label));const u=UNR[id];if(u)b.append(el('span','cbd',String(u)));b.onclick=()=>openConv(id);root.append(b)};
+  mk(0,'گروه',true);ids.forEach(i=>mk(i,devName(i),!!PEERS[i]));root.hidden=!ids.length}
+function openConv(id){UNR[id]=0;convSig='';
+  if(!id){$('#gwin').scrollIntoView({behavior:'smooth',block:'nearest'});renderConvs();return}
+  const o=pwOpen(id);o.w.scrollIntoView({behavior:'smooth',block:'nearest'});renderConvs()}
+let pvHeld=false,pvT;
+function pvDown(id){if(pvHeld||!id)return;pvHeld=true;send('pttp:'+id);if(audMicPhone())micStart();pvT=setInterval(()=>send('pttp:'+id),300);if(navigator.vibrate)navigator.vibrate(18)}
+function pvUp(){if(!pvHeld)return;pvHeld=false;clearInterval(pvT);send('ptt:0');micStopSoon()}
+$('#pvbtn').addEventListener('pointerdown',e=>{e.preventDefault();pvDown(CUR)});
+addEventListener('pointerup',pvUp);addEventListener('pointercancel',pvUp);addEventListener('blur',pvUp);
+function renderDevs(m){const root=$('#devs');
+  const all=m.peers.map(p=>({id:p.id,n:p.n,a:p.a,on:true}));const on=new Set(m.peers.map(p=>p.id));
+  Object.keys(KNOWN).forEach(k=>{if(!on.has(+k))all.push({id:+k,n:KNOWN[k],a:null,on:false})});
+  const sig=all.map(d=>d.id+':'+d.n+':'+d.on+':'+(UNR[d.id]||0)+':'+(IGN[d.id]||0)).join('|');
+  if(sig!==devSig){devSig=sig;root.textContent='';
+    if(!all.length){root.append(el('div','empty','هنوز دستگاهی شناسایی نشده. دستگاه دیگر باید همین کانال و گروه را داشته باشد و Beacon روشن باشد.'));return}
+    all.forEach(d=>{const c=el('div','dev'+(d.on?'':' off')+(IGN[d.id]?' ign':''));c.dataset.id=d.id;holdIgn(c,d.id);
+      const av=mkAv(d.id,d.n);
+      const nm=el('button','dname',d.n||('ID '+d.id));nm.title='چت خصوصی با '+(d.n||d.id);nm.onclick=()=>{openConv(d.id);go('chat');if(PW[d.id])PW[d.id].ta.focus()};
+      const st=el('span','hint');c._st=st;const info=el('div','dinfo');info.append(nm,st);
+      const bc=el('button','btn sm');bc.innerHTML=ic('chat')+'چت';bc.onclick=nm.onclick;
+      const bv=el('button','btn ghost sm');bv.innerHTML=ic('mic')+'ویس';bv.title='نگه دار و صحبت کن (خصوصی)';bv.disabled=!d.on;bv.style.touchAction='none';
+      bv.addEventListener('pointerdown',e=>{e.preventDefault();pvDown(d.id)});
+      c.append(av,info,bc,bv);
+      const u=UNR[d.id];if(u)c.append(el('span','cbd',String(u)));root.append(c)})}
+  $$('#devs .dev').forEach(c=>{const d=all.find(x=>x.id===+c.dataset.id);if(d&&c._st)c._st.textContent=d.on?('آنلاین · '+d.a+'s'):'آفلاین'})}
+function onSt2(m){
+  m.peers.forEach(p=>{PEERS[p.id]={n:p.n,a:p.a};remember(p.id,p.n)});
+  const ids=new Set(m.peers.map(p=>p.id));for(const k in PEERS)if(!ids.has(+k))delete PEERS[k];
+  renderRf(m);renderQto(m);renderDevs(m);renderConvs();
+  if(m.pv)$('#lcdMode').textContent='PRIVATE RX';else if(m.td)$('#lcdMode').textContent='PRIVATE TX';
+  renderPeerCards(m);updWins(m);
+  { const nf=$('#nbFaces');nf.textContent='';m.peers.slice(0,4).forEach(p=>nf.append(mkAv(p.id,p.n)));$('#nbCount').textContent=m.peers.length;$('#nbSub').textContent=m.peers.length?m.peers.length+' دستگاه آنلاین':'کسی آنلاین نیست' }
+  $('#barTx').style.width=m.tl+'%';$('#barRx').style.width=m.rl+'%';$('#gvbtn').classList.toggle('on',m.mode==='tx'&&!m.td);
+  { const pv=$('#pavMe');pv.dataset.av=m.me;pv.dataset.ini=(C.name||'ME').trim().slice(0,2).toUpperCase();pv.style.setProperty('--h',hue(m.me));applyAv(pv);$('#pName').textContent=C.name||'-';$('#pId').textContent='ID '+m.me+'  ·  0x'+m.me.toString(16).toUpperCase().padStart(2,'0') }
+  if(m.pv)$('#chSub').textContent='تماس خصوصی از '+devName(m.pv);
+  else if(m.td&&m.td===CUR)$('#chSub').textContent='در حال ارسال صدای خصوصی…';
+  else subDefault();
+  $('#ptTarget').textContent=m.pt?devName(m.pt):'گروه';
+  $('#pvbtn').classList.toggle('on',!!(m.td&&m.td===CUR))}
+
+/* ---------- رادار اتصال + ارسال پیام سریع به دستگاه مشخص ---------- */
+let QTO=0,qtoSig='';const NS='http://www.w3.org/2000/svg',RN={},RL={};
+function sendQuickTo(i,dest){if(dest)send('qsendto:'+i+':'+dest);else send('qsend:'+i);toast('ارسال شد ← '+(dest?devName(dest):'گروه'))}
+function buildRadar(){const s=$('#radar');
+  s.innerHTML='<defs><clipPath id="rclip"><circle r="22"/></clipPath></defs><circle class="ring" cx="160" cy="160" r="52"/><circle class="ring" cx="160" cy="160" r="96"/><circle class="ring" cx="160" cy="160" r="140"/>'
+   +'<circle class="ring pulse" cx="160" cy="160" r="140"/><circle class="ring pulse p2" cx="160" cy="160" r="140"/>'
+   +'<g class="sweep"><path d="M160 160L160 20A140 140 0 0 1 259 61Z" fill="currentColor" fill-opacity=".16"/></g>'
+   +'<g id="rlinks"></g><g id="rnodes"></g><g id="rme"><circle class="me" cx="160" cy="160" r="26"/><text class="met" x="160" y="165" text-anchor="middle">ME</text></g>'}
+function updRadar(m){const g=$('#rnodes'),lg=$('#rlinks');const ids=new Set(m.peers.map(p=>p.id));
+  for(const k in RN){if(!ids.has(+k)){RN[k].remove();RL[k].remove();delete RN[k];delete RL[k]}}
+  $('#rme .met').textContent=(C.name||'ME').slice(0,2).toUpperCase();
+  m.peers.forEach(p=>{let n=RN[p.id];
+    if(!n){n=document.createElementNS(NS,'g');n.setAttribute('class','rn');
+      n.innerHTML='<circle class="body" r="22"></circle><image class="aimg" x="-22" y="-22" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#rclip)" style="display:none"></image><text class="ini" y="4" text-anchor="middle"></text><text class="lbl" y="40" text-anchor="middle"></text><circle class="ring2" r="27"></circle>';
+      n.firstChild.style.fill='hsl('+hue(p.id)+' 55% 42%)';holdIgn(n,p.id);n.addEventListener('click',()=>{setQto(p.id);openConv(p.id);go('chat')});g.append(n);RN[p.id]=n;
+      const l=document.createElementNS(NS,'line');l.setAttribute('x1',160);l.setAttribute('y1',160);lg.append(l);RL[p.id]=l}
+    const ang=((p.id*137.508)%360)*Math.PI/180,rr=74+Math.min(p.a,20)/20*34,x=160+Math.cos(ang)*rr,y=160+Math.sin(ang)*rr;
+    n.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');
+    n.querySelector('.ini').textContent=(p.n||'ID').slice(0,2).toUpperCase();n.querySelector('.lbl').textContent=(p.n||('ID '+p.id)).slice(0,10);
+    {const im=n.querySelector('.aimg'),ini=n.querySelector('.ini'),u=AVS[p.id];if(u){if(im.getAttribute('href')!==u)im.setAttribute('href',u);im.style.display='';ini.style.display='none'}else{im.style.display='none';ini.style.display=''}}
+    n.classList.toggle('sel',QTO===p.id);
+    const l=RL[p.id];l.setAttribute('x2',x.toFixed(1));l.setAttribute('y2',y.toFixed(1));
+    const who=m.td||m.pv;l.classList.toggle('act',m.mode!=='idle'&&(!who||who===p.id))})}
+function renderQto(m){const opts=[[0,'گروه (همه)']];const on=new Set(m.peers.map(p=>p.id));
+  m.peers.forEach(p=>opts.push([p.id,p.n||('ID '+p.id)]));Object.keys(KNOWN).forEach(k=>{if(!on.has(+k))opts.push([+k,KNOWN[k]+' (آفلاین)'])});
+  const sig=opts.map(o=>o.join(':')).join('|');if(sig===qtoSig)return;qtoSig=sig;
+  if(!opts.some(o=>o[0]===QTO))QTO=0;
+  $$('.qto').forEach(s=>{s.textContent='';opts.forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=o[1];s.append(op)});s.value=String(QTO)})}
+function setQto(id){QTO=id;$$('.qto').forEach(s=>s.value=String(id));for(const k in RN)RN[k].classList.toggle('sel',+k===id)}
+$$('.qto').forEach(s=>s.onchange=()=>setQto(+s.value));
+buildRadar();
+
+/* ---------- پروفایل و عکس دستگاه‌ها ---------- */
+const AVS=P.g('avs',{});
+function applyAv(a){const u=AVS[+a.dataset.av];if(u){a.style.backgroundImage='url("'+u+'")';a.textContent=''}else{a.style.backgroundImage='';a.textContent=a.dataset.ini||''}}
+function mkAv(id,name,cls){const a=el('div','av'+(cls?' '+cls:''));a.dataset.av=id;a.dataset.ini=(String(name||'ID').trim().slice(0,2)||'ID').toUpperCase();a.style.setProperty('--h',hue(id));applyAv(a);return a}
+function refreshAvatars(){$$('[data-av]').forEach(applyAv);if(S)updRadar(S)}
+function onAv(m){if(m.d)AVS[m.id]='data:image/jpeg;base64,'+m.d;else delete AVS[m.id];P.s('avs',AVS);refreshAvatars()}
+async function pickAvatar(file){
+  if(!file)return;const url=URL.createObjectURL(file),img=new Image();
+  try{await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url})}catch(e){URL.revokeObjectURL(url);toast('عکس خوانده نشد','bad');return}
+  const max=C.avmax||1024;let out=null;
+  for(const sz of [40,32,24]){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sz,sz);
+    const sq=Math.min(img.width,img.height);x.drawImage(img,(img.width-sq)/2,(img.height-sq)/2,sq,sq,0,0,sz,sz);
+    for(const q of [.82,.7,.58,.46,.34]){const d=c.toDataURL('image/jpeg',q).split(',')[1];if(atob(d).length<=max-4){out=d;break}}
+    if(out)break}
+  URL.revokeObjectURL(url);
+  if(!out){toast('عکس خیلی پیچیده است؛ عکس ساده‌تری انتخاب کن','bad');return}
+  send('avatar:'+out);if(S){AVS[S.me]='data:image/jpeg;base64,'+out;P.s('avs',AVS);refreshAvatars()}
+  toast('عکس پروفایل ذخیره شد و برای دستگاه‌ها فرستاده می‌شود')}
+$('#pfile').onchange=e=>{pickAvatar(e.target.files[0]);e.target.value=''};
+$('#pdel').onclick=()=>{send('avatar:');if(S){delete AVS[S.me];P.s('avs',AVS);refreshAvatars()}toast('عکس پروفایل حذف شد')};
+$('#gvbtn').addEventListener('pointerdown',e=>{$('#gvbtn').classList.add('act');pDown(e)});
+addEventListener('pointerup',()=>$('#gvbtn').classList.remove('act'));addEventListener('pointercancel',()=>$('#gvbtn').classList.remove('act'));
+
+/* ---------- کارت دستگاه‌ها در صفحه اصلی (عکس + نام + شناسه) ---------- */
+let pcSig='';
+function renderPeerCards(m){const root=$('#peers');
+  const sig=m.peers.map(p=>p.id+':'+p.n+':'+(AVS[p.id]?1:0)+':'+(IGN[p.id]||0)).join('|');
+  if(sig!==pcSig){pcSig=sig;root.textContent='';
+    if(!m.peers.length){root.append(el('div','empty','هنوز دستگاهی روی این کانال و گروه پیدا نشده.'));return}
+    m.peers.forEach(p=>{const d=el('div','peer'+(IGN[p.id]?' ign':''));d.dataset.id=p.id;holdIgn(d,p.id);
+      const a=mkAv(p.id,p.n,'big');const info=el('div','pinfo');
+      const nm=el('b','',p.n||('ID '+p.id));const idl=el('span','pid num','ID '+p.id+'  ·  0x'+p.id.toString(16).toUpperCase().padStart(2,'0'));
+      const age=el('span','t num','');d._age=age;
+      const act=el('div','pact');
+      const bc=el('button','btn sm');bc.innerHTML=ic('chat')+'چت';bc.onclick=()=>{openConv(p.id);go('chat');if(PW[p.id])PW[p.id].ta.focus()};
+      const bv=el('button','btn ghost sm');bv.innerHTML=ic('mic')+'ویس';bv.style.touchAction='none';bv.addEventListener('pointerdown',e=>{e.preventDefault();pvDown(p.id)});
+      act.append(bc,bv);info.append(nm,idl,age,act);if(IGN[p.id])info.append(ignBadge(p.id));d.append(a,info);root.append(d)})}
+  $$('#peers .peer').forEach(d=>{const p=m.peers.find(x=>x.id===+d.dataset.id);if(p&&d._age)d._age.textContent='آنلاین · '+p.a+'s'})}
+
+/* ---------- پنجره‌های چت خصوصی (کنار چت گروهی) ---------- */
+const PW={},PWOPEN=P.g('pwopen',[]);
+function pwSave(){P.s('pwopen',Object.keys(PW).filter(k=>PW[k].open).map(Number))}
+function pwSeen(pe){if(!$('#p-chat').classList.contains('on'))return false;if(!pe)return true;const o=PW[pe];return !!(o&&o.open&&!o.min)}
+function pwBytes(o){const n=bytes(o.ta.value),mx=C.cmax||800;o.cnt.textContent=n+'/'+mx;o.cnt.style.color=n>mx?'var(--bad)':'';o.sb.disabled=!o.ta.value.trim()||n>mx}
+function pwSend(o){const v=o.ta.value.trim();if(!v||bytes(v)>(C.cmax||800))return;
+  const m={dir:'tx',from:'',text:v,ts:devUp,pe:o.id};const n=mkMsg(m,true);addNode(n,m);pq.push({text:v,node:n,pe:o.id});
+  setTimeout(()=>{const i=pq.findIndex(p=>p.node===n);if(i>=0){pq.splice(i,1);n._st.innerHTML=ic('clock')+'تأیید نشد'}},20000);
+  send('pchat:'+o.id+':'+v);o.ta.value='';o.ta.style.height='auto';pwBytes(o)}
+function pwGet(id){if(PW[id])return PW[id];
+  CONVS.add(id);convSig='';
+  const w=el('div','card chat pw closed');w.dataset.id=id;
+  const hd=el('div','ch-hd');holdIgn(hd,id);const av=mkAv(id,devName(id));
+  const tt=el('div','grow');const nm=el('b','',devName(id));const sub=el('div','hint','');tt.append(nm,sub);
+  const vb=el('button','btn sm');vb.innerHTML=ic('mic')+'ویس';vb.title='ویس دو طرفه: نگه دار و صحبت کن';vb.style.touchAction='none';
+  const bm=el('button','ibtn');bm.title='کوچک‌کردن';bm.innerHTML=ic('minus');
+  const bx=el('button','ibtn');bx.title='بستن';bx.innerHTML=ic('x');
+  hd.append(av,tt,vb,bm,bx);
+  const log=el('div','plog'),chips=el('div','strip'),emo=el('div','emo');emo.hidden=true;
+  const comp=el('div','comp');const be=el('button','ibtn');be.title='ایموجی';be.innerHTML=ic('smile');
+  const ta=document.createElement('textarea');ta.rows=1;ta.placeholder='پیام خصوصی…';
+  const cnt=el('span','cnt num','0/800');const sb=el('button','btn');sb.innerHTML=ic('send');sb.disabled=true;
+  comp.append(be,ta,cnt,sb);w.append(hd,log,chips,emo,comp);$('#cwin').append(w);
+  const o={id,w,log,sub,nm,ta,cnt,sb,chips,emo,vb,open:false,min:false};PW[id]=o;
+  EMO.forEach(e=>{const b=el('button','',e);b.onclick=()=>{const p=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,p)+e+ta.value.slice(p);ta.dispatchEvent(new Event('input'));ta.focus()};emo.append(b)});
+  be.onclick=()=>{emo.hidden=!emo.hidden};
+  ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';pwBytes(o)});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();pwSend(o)}});
+  sb.onclick=()=>pwSend(o);
+  vb.addEventListener('pointerdown',e=>{e.preventDefault();pvDown(id)});
+  bm.onclick=()=>{o.min=!o.min;w.classList.toggle('min',o.min);if(!o.min){UNR[id]=0;convSig='';renderConvs()}};
+  bx.onclick=()=>{o.open=false;w.classList.add('closed');pwSave();convSig='';renderConvs()};
+  w.addEventListener('pointerdown',()=>{if(UNR[id]){UNR[id]=0;convSig='';renderConvs()}});
+  if(PWOPEN.includes(id)){o.open=true;w.classList.remove('closed')}
+  renderPWq();return o}
+function pwOpen(id){const o=pwGet(id);
+  if(!o.open){o.open=true;o.min=false;o.w.classList.remove('closed','min');pwSave()}else if(o.min){o.min=false;o.w.classList.remove('min')}
+  convSig='';renderConvs();return o}
+function renderPWq(){for(const k in PW){const o=PW[k];o.chips.textContent='';
+  (C.qm||[]).forEach((t,i)=>{if(!t)return;const b=el('button','chip',(i+1)+'. '+t);b.title='ارسال پیام سریع به '+devName(+k);b.onclick=()=>sendQuickTo(i,o.id);o.chips.append(b)});
+  o.chips.hidden=!o.chips.childElementCount}}
+function updWins(m){for(const k in PW){const o=PW[k],id=+k,on=m.peers.some(p=>p.id===id);o.nm.textContent=devName(id);
+  o.sub.textContent=m.pv===id?'در حال دریافت صدا…':m.td===id?'در حال ارسال صدا…':(on?'آنلاین':'آفلاین؛ پیام ممکن است نرسد')+' · ID '+id+(IGN[id]?' · '+ignTxt(IGN[id]):'');
+  o.vb.classList.toggle('on',m.td===id);o.w.classList.toggle('unread',!!UNR[id])}
+  if(m.pv)pwOpen(m.pv)}
+
+/* ---------- دستگاه‌های نزدیک (هدر) ---------- */
+function closeNb(){$('#nbPanel').hidden=true;$('#nbBtn').setAttribute('aria-expanded','false')}
+$('#nbBtn').onclick=e=>{e.stopPropagation();const p=$('#nbPanel');p.hidden=!p.hidden;$('#nbBtn').setAttribute('aria-expanded',String(!p.hidden))};
+document.addEventListener('click',e=>{if(!e.target.closest('#nbPanel')&&!e.target.closest('#nbBtn'))closeNb()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeNb()});
+$('#nbPanel').addEventListener('click',e=>{if(e.target.closest('.pact button:first-child'))closeNb()});
+
+/* ---------- زبان: فارسی / English ---------- */
+const EN={"کانال رادیو را از آن‌ها دور نگه دار؛ پیش‌فرض ۷۸ بالاتر از کانال ۱۳ است":"Keep the radio channel away from them; the default 78 is above Wi-Fi channel 13","پیام را در حافظه نگه می‌دارد و پیام جدید جای قدیمی‌ترین را می‌گیرد":"messages in memory, and a new message replaces the oldest one","هر چند ثانیه یک‌بار نام دستگاه برای بقیه فرستاده می‌شود":"The device name is sent to the others every few seconds","همه تنظیمات، پیام‌های سریع و تاریخچه به پیش‌فرض برگردد؟":"Reset all settings, quick messages and history to defaults?","دستگاه‌های اطراف آن را همراه با نام و شناسه می‌بینند":"Nearby devices will see it along with your name and ID","عکس پروفایل ذخیره شد و برای دستگاه‌ها فرستاده می‌شود":"Profile picture saved and sent to the devices","دستگاه دیگر باید همین کانال و گروه را داشته باشد و":"The other device must use this channel and group, and","با خاموش‌شدن وای‌فای ارتباط این صفحه قطع می‌شود":"Turning Wi-Fi off will disconnect this page","تاریخچه پیام‌های ذخیره‌شده روی دستگاه پاک شود؟":"Clear the message history stored on the device?","منحنی‌های رنگی کانال‌های وای‌فای ۱ تا ۱۳ هستند":"The colored curves are Wi-Fi channels 1 to 13","این پیام از همه دستگاه‌های متصل هم حذف شود؟":"Delete this message from all connected devices too?","خاموش‌کردن وای‌فای کیفیت صدا را بهتر می‌کند":"Turning Wi-Fi off improves audio quality","عکس خیلی پیچیده است؛ عکس ساده‌تری انتخاب کن":"The image is too complex; choose a simpler one","هنوز دستگاهی روی این کانال و گروه پیدا نشده":"No device found on this channel and group yet","پیام‌ها را اضافه، ویرایش یا حذف کن؛ در منوی":"Add, edit or delete messages; in the","دستگاه دیگر باید همین مقادیر را داشته باشد":"The other device must have the same values","نمایش داده می‌شوند و هر ۸ آیتم یک صفحه است":"display, 8 items per page","گیرنده‌ها باید روی همین کانال و گروه باشند":"Receivers must be on this same channel and group","صدا از میکروفون خود دستگاه ارسال می‌شود":"Audio is sent from the device's own microphone","روی نام دستگاه بزن تا چت خصوصی باز شود":"Click a device name to open a private chat","ماژول آماده است، در انتظار دستگاه دیگر":"Module is ready, waiting for another device","توان واقعی به تغذیه و آنتن بستگی دارد":"Actual power depends on the supply and antenna","روشن‌کردن دوباره از منوی دستگاه است":"Turning it back on is done from the device menu","حرف انگلیسی ۱ بایت، فارسی ۲ بایت":"English letter = 1 byte, Persian = 2 bytes","تبدیل و روی دستگاه ذخیره می‌شود":"converted and stored on the device","روی نمودار بزن تا کانال عوض شود":"click the chart to change the channel","ارسال پیام سریع به دستگاه مشخص":"Send quick message to a specific device","در حال اصلاح روی همه دستگاه‌ها":"Editing on all devices","در حال حذف از همه دستگاه‌ها":"Deleting from all devices","دستگاه راه‌اندازی مجدد شود؟":"Restart the device?","کارت دستگاه‌ها در صفحه اصلی":"Device cards on the home page","، تغذیه و آنتن را بررسی کن":", power supply and antenna.","آفلاین؛ پیام ممکن است نرسد":"Offline; the message may not arrive","هنوز دستگاهی شناسایی نشده":"No device identified yet","آیتم‌ها به صورت آیکن روی":"Items are shown as icons on the","ارتباط با دستگاه قطع است":"Connection to the device is down","حداکثر توان پیش‌فرض است":"Maximum power is the default","در حال ارسال صدای خصوصی":"Sending private audio","ماژول رادیو شناسایی نشد":"Radio module not detected","هم دیده و ارسال می‌شوند":"menu they are also shown and sent","پاک‌کردن تاریخچه دستگاه":"Clear device history","پروفایل و عکس دستگاه‌ها":"Profile and device pictures","گفتگویی برای ذخیره نیست":"No conversation to save","ذخیره در پیام‌های سریع":"Save to quick messages","رابط وب واکی‌تاکی نسخه":"Walkie-talkie web UI version","روی کانال و گروه فعال":"Active on channel and group","نقشه دستگاه‌های اطراف":"Nearby devices map","نقشه طیف ۲٫۴ گیگاهرتز":"2.4 GHz spectrum map","هنوز پیامی تعریف نشده":"No message defined yet","هنوز چیزی دریافت نشده":"Nothing received yet","استفاده در پیام جدید":"Use in a new message","اعلام حضور به دیگران":"Announce presence to others","دستگاه دیگر شنیده شد":"Another device heard","صدای اعلان پیام جدید":"New message notification sound","همه باید یکسان باشند":"must be identical on all","یک خانه را انتخاب کن":"Select a slot","آیتم‌های قابل نمایش":"Visible items","اولین پیام را بفرست":"Send the first message","سیم‌کشی را بررسی کن":"Check the wiring","نقطه دسترسی وای‌فای":"Wi-Fi access point","آخرین بسته دریافتی":"Last packet received","ارسال پیام سریع به":"Send quick message to","اولین پیام را بساز":"to create the first one","جست‌وجو در پیام‌ها":"Search messages","عکس به اندازه کوچک":"The picture is resized to a small size","عکس پروفایل حذف شد":"Profile picture deleted","پنجره‌های چت خصوصی":"Private chat windows","این پیام حذف شود؟":"Delete this message?","حداکثر ۱ کیلوبایت":"max 1 KB","در حال دریافت صدا":"Receiving audio","نگه دار و صحبت کن":"Hold and talk","پیام خود را بنویس":"Write your message","پیش‌نمایش نمایشگر":"Display preview","کانال و گروه فعلی":"Current channel and group","یک پیام را حذف کن":"Delete one message","بازنشانی کارخانه":"Factory reset","در حال ارسال صدا":"Sending audio","در ۶۰ ثانیه اخیر":"in the last 60 seconds","دستگاه روی کانال":"devices on channel","دستگاه‌های اطراف":"Nearby devices","دستگاه‌های نزدیک":"Nearby devices","شناسه این دستگاه":"This device's ID","فقط حروف انگلیسی":"English letters only","ماژول شناسایی شد":"Module detected","پیام‌های دریافتی":"Received messages","بایت در هر پیام":"bytes per message","بسته‌های افتاده":"Dropped packets","راه‌اندازی مجدد":"Restart","هنوز ارسال نشده":"Not sent yet","هنوز پیامی نیست":"No messages yet","کسی آنلاین نیست":"Nobody is online","بایت‌های مصرفی":"Bytes used","زمان روشن بودن":"Uptime","عکس خوانده نشد":"Could not read the image","پراکندگی حافظه":"Memory fragmentation","پیام ذخیره‌شده":"saved messages","کلاینت وای‌فای":"Wi-Fi clients","ارتباط قطع شد":"Connection lost","تماس خصوصی از":"Private call from","در حال دریافت":"Receiving","دستگاه آنلاین":"devices online","سیگنال در هوا":"Signal on air","شاخص‌های زنده":"Live indicators","هم کار می‌کند":"key works too","پیام‌های سریع":"Quick messages","پیش‌نمایش منو":"Menu preview","کاملاً آفلاین":"Fully offline","کانال رادیویی":"Radio channel","کانال وای‌فای":"Wi-Fi channel","کنار چت گروهی":"Next to group chat","توان فرستنده":"Transmit power","در حال اتصال":"Connecting","در حال ارسال":"Sending","در حال بررسی":"Checking","دستگاه آخرین":"The device keeps the last","دستگاه نزدیک":"Nearby devices","شنیده می‌شود":"are heard","منوی نمایشگر":"Display menu","و فونت خارجی":"and external fonts","وضعیت دستگاه":"Device status","گفتگوی گروهی":"Group chat","گین میکروفون":"Mic gain","اتصال رادیو":"Radio connection","بسته افتاده":"Dropped packets","حامل در هوا":"Carrier on air","حداقل ۸ حرف":"at least 8 characters","خانه پر است":"slots are full","ذخیره گفتگو":"Save chat","رادار اتصال":"Connection radar","رادیو و صدا":"Radio & audio","رمز وای‌فای":"Wi-Fi password","صوت دریافتی":"Audio received","ماژول رادیو":"Radio module","نسخه فریمور":"Firmware version","ویس دو طرفه":"Two-way voice","پیام حذف شد":"Message deleted","چت خصوصی با":"Private chat with","اعلان صوتی":"Sound notification","انتخاب عکس":"Choose photo","حافظه آزاد":"Free memory","رنگ تأکیدی":"Accent color","شناسه گروه":"Group ID","صوت ارسالی":"Audio sent","نام دستگاه":"Device name","نمایش کامل":"Show full","هر پیام تا":"Each message up to","پروفایل من":"My profile","پیام ارسال":"Messages sent","پیام خصوصی":"Private message","کیفیت لینک":"Link quality","تأیید نشد":"Not confirmed","ثانیه پیش":"seconds ago","روشن باشد":"must be enabled","سرعت داده":"Data rate","صوت ارسال":"Audio sent","همیشه هست":"is always there","واکی‌تاکی":"Walkie-Talkie","ویرایش شد":"Edited","ویس خصوصی":"Private voice","ویس گروهی":"Group voice","پیام جدید":"New message","کوچک‌کردن":"Minimize","ارسال به":"Send to","ارسال شد":"Sent","افت بسته":"Packet loss","بازنشانی":"Reset","بایت است":"bytes","برد بلند":"long range","بیشتر از":"More than","تغییر تم":"Toggle theme","ذخیره شد":"saved","متن پیام":"Message text","هدف کلید":"Target of the","پردازنده":"CPU","پیدا نشد":"Not found","چت خصوصی":"Private chat","جست‌وجو":"Search","حذف عکس":"Remove photo","داشبورد":"Dashboard","در خانه":"in slot","در منوی":"in the menu","سیم‌کشی":"Check the wiring of","نگه دار":"Hold","وای‌فای":"Wi-Fi","۱ تا ۱۳":"1 to 13","آفلاین":"Offline","آنلاین":"Online","ادامه؟":"Continue?","انتخاب":"select","انصراف":"Cancel","ایموجی":"Emoji","حداکثر":"Max","دریافت":"received","دستگاه":"device","عملیات":"Actions","و گروه":"and group","ویرایش":"Edit","کپی شد":"Copied","گیرنده":"Recipient","آماده":"Ready","ارسال":"Send","اکنون":"now","حرکت،":"move,","خصوصی":"Private","ذخیره":"Save","رادیو":"Radio","سیستم":"System","شناسه":"ID","ندارد":"None","نمایش":"Show","پایین":"Down","پنهان":"Hide","کانال":"Channel","گروهی":"Group","گزینه":"The option","گفتگو":"Chat","آدرس":"Address","اسکن":"Scanning","بالا":"Up","بایت":"bytes","بدون":"without","بستن":"Close","جدید":"New","خانه":"Home","خروج":"Exit","سریع":"Quick","ظاهر":"Appearance","متصل":"Connected","ولوم":"Volume","کلید":"The","کمتر":"Less","گروه":"Group","حذف":"Delete","خطا":"Error","صدا":"Audio","عکس":"Photo","قطع":"Offline","منو":"Menu","نام":"Name","همه":"All","ویس":"Voice","کپی":"Copy","با":"Click","من":"Me","هر":"All","چت":"Chat","٪":"%"};
+const FA_RE=/[\u0600-\u06FF\u200c](?:[\u0600-\u06FF\u200c\u06f0-\u06f9 ]*[\u0600-\u06FF\u200c])?/g;
+let LANG=P.g('lang','fa');
+const ATTRS=['title','placeholder','aria-label'];
+const trStr=s=>s.replace(FA_RE,r=>EN[r]!==undefined?EN[r]:r);
+const noTr=n=>{const e=n.nodeType===3?n.parentElement:n;return !!(e&&e.closest&&e.closest('.txt,textarea'))};
+function trNode(n){if(LANG!=='en'||noTr(n))return;const d=n.data;if(n._en===d)return;const r=trStr(d);if(r!==d){n._fa=d;n._en=r;n.data=r}}
+function trEl(e){if(LANG!=='en'||!e.getAttribute||(e.closest&&e.closest('.txt')))return;for(const a of ATTRS){const v=e.getAttribute(a);if(v==null)continue;const k='_en_'+a;if(e[k]===v)continue;const r=trStr(v);if(r!==v){e['_fa_'+a]=v;e[k]=r;e.setAttribute(a,r)}}}
+function walk(root,fn){if(root.nodeType===3){fn(root);return}if(root.nodeType!==1)return;fn(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fn(n)}
+function trTree(root){walk(root,n=>n.nodeType===3?trNode(n):trEl(n))}
+function untrTree(root){walk(root,n=>{
+  if(n.nodeType===3){if(n._fa!==undefined&&n.data===n._en){n.data=n._fa}n._fa=n._en=undefined}
+  else for(const a of ATTRS){const k='_en_'+a;if(n[k]!==undefined&&n.getAttribute(a)===n[k])n.setAttribute(a,n['_fa_'+a]);n[k]=n['_fa_'+a]=undefined}})}
+new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trTree);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trEl(m.target)}})
+  .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+function applyLang(){const en=LANG==='en';
+  document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';
+  document.title=en?'Walkie-Talkie':'واکی‌تاکی';
+  $$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));$('#bLangT').textContent=en?'FA':'EN';
+  if(en)trTree(document.documentElement);else untrTree(document.documentElement)}
+function setLang(l){LANG=l;P.s('lang',l);applyLang();if(S){onSt(S);onSt2(S)}}
+$$('#langSeg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#bLang').onclick=()=>setLang(LANG==='en'?'fa':'en');
+Object.assign(EN,{'تغییر زبان':'Change language','آدرس جدید ذخیره شد':'New address saved','اسکرول روی نمایشگر':'Scroll on the display','اعمال':'Apply','این آدرس همین حالا فعال است':'This address is already active','باید دوباره به وای‌فای وصل شوی و آدرس جدید را در مرورگر باز کنی':'You must reconnect to the Wi-Fi and open the new address in the browser','برای تغییر کانال به چپ و راست بکش یا اسکرول کن':'Drag or scroll left and right to change the channel','بعد از تغییر آدرس، ارتباط این صفحه قطع می‌شود':'After changing the address, this page will disconnect','تا':'to','تغییر کانال با کشیدن':'Change channel by dragging','دوباره به وای‌فای وصل شو و آدرس جدید را باز کن':'Reconnect to the Wi-Fi and open the new address','فقط آدرس‌های خصوصی':'Only private addresses','معتبر نیست':'is not valid','نقطه دسترسی':'access point','نمایشگر فرکانس و کانال':'Frequency and channel display','هدر':'header','پذیرفته می‌شوند':'are accepted','پروفایل داخل کارت':'Profile inside the card','پس از تغییر، وای‌فای دستگاه دوباره راه‌اندازی می‌شود':'After the change, the device Wi-Fi restarts','کانال بعدی':'Next channel','کانال قبلی':'Previous channel','،':','});
+Object.assign(EN,{'برای نادیده‌گرفتن یک دستگاه، روی کارتش نگه دار':'To ignore a device, press and hold its card','به':'to','تاریخچه':'History','تاریخچه پیام‌ها':'Message history','خاموش':'Off','خاموشی خودکار':'Auto-off','در مجموع حداکثر ۱۰۰ پیام در حافظه می‌ماند؛ اگر حافظه آزاد کم شود، قدیمی‌ترین پیام‌ها زودتر پاک می‌شوند':'In total at most 100 messages stay in memory; if free memory gets low, the oldest messages are removed earlier','دقیقه':'min','روشنایی':'Brightness','روشنایی نمایشگر':'Display brightness','صدا و اعلان‌ها فعال شد':'Sound and notifications enabled','صدا و اعلان‌ها قطع است':'Sound and notifications are muted','صدا و اعلان‌ها قطع شد':'Sound and notifications muted','قطع صدا و اعلان‌ها':'Mute sound and notifications','میوت کلی':'Global mute','نادیده':'Ignored','نادیده‌گرفتن در چت خصوصی':'Ignore in private chat','نادیده‌گرفتن در گروه':'Ignore in group','نادیده‌گرفتن دستگاه':'Ignore device','نادیده‌گرفتن دستگاه‌ها':'Ignoring devices','نمایشگر':'Display','نمایشگر با فشردن هر کلید، با کلید بیدارکننده':'The display turns back on when any key is pressed, with the wake key','و با دریافت پیام یا صدا خودکار دوباره روشن می‌شود':'and automatically on receiving a message or voice','وقتی پر شد، قدیمی‌ترین پیام پاک می‌شود':'When full, the oldest message is deleted','پیام و صدا':'messages and voice','پیام‌های خصوصی':'Private messages','پیام‌های گروهی':'Group messages','پین':'pin','گروهی و خصوصی جدا شمارش می‌شوند':'Group and private are counted separately'});
+Object.assign(EN,{'آزمایش پخش':'Test playback','اضافه کنی':'(add it there)','اندروید می‌توانی آدرس این صفحه را در':'Android you can add this page address to','در':'In','این گوشی':'This phone','برای پخش در گوشی یک‌بار روی صفحه بزن تا مرورگر صدا را آزاد کند':'To play on the phone, tap the page once so the browser unlocks audio','بلندگوی دستگاه':'Device speaker','تارکردن پس‌زمینه':'Background blur','حالت دیوایس':'Device mode','حالت صدا':'Audio mode','خود دستگاه':'The device itself','خود دستگاه یا این گوشی':'the device itself or this phone','دسترسی به میکروفن ممکن نشد':'Could not access the microphone','رنگ دلخواه':'Custom color','فون مود':'Phone mode','میکروفن':'Microphone','میکروفن و پخش صدا':'Microphone & audio playback','میکروفن و پخش صدا از خود دستگاه':'Microphone and audio playback from the device itself','میکروفن و پخش صدا از طریق همین گوشی یا مرورگر':'Microphone and audio playback through this phone or browser','میکروفن گوشی روی این صفحه در دسترس نیست':'The phone microphone is not available on this page','میکروفن گوشی فقط روی صفحه امن':'The phone microphone needs a secure page','پخش از بلندگوی خود دستگاه انجام می‌شود':'Audio plays from the device speaker','پخش صدا':'Audio playback','پیش‌فرض':'Default','کار می‌کند؛ تا آن موقع از میکروفن دستگاه استفاده می‌شود':'- until then the device microphone is used'});
+Object.assign(EN,{'حالت شیشه‌ای':'Glass mode','روی همه صفحه‌ها و کادرها':'on all pages and boxes','غلظت شیشه':'Glass density','ثانیه':'sec','وضعیت میکروفن گوشی':'Phone microphone status','فعال‌سازی و تست میکروفن':'Enable and test microphone','توقف تست':'Stop test','ضبط':'Record','ثانیه و پخش':'seconds and play back','در حال ضبط':'Recording','در حال پخش':'Playing','نیاز به صفحه امن':'Secure page required','هنوز اجازه گرفته نشده':'Permission not requested yet','آماده':'Ready','رد شده؛ از تنظیمات سایت در مرورگر اجازه بده':'Denied; allow it in the browser site settings','میکروفنی پیدا نشد':'No microphone found','میکروفن گوشی آماده است':'Phone microphone is ready','اجازه میکروفن داده نشد':'Microphone permission was not granted','میکروفن فعال است؛ صحبت کن تا نوار حرکت کند':'Microphone is active; speak to move the bar','کپی آدرس تنظیمات':'Copy settings address','کپی آدرس دستگاه':'Copy device address','میکروفن گوشی فقط روی صفحه امن کار می‌کند؛ این برد نمی‌تواند وب امن ارائه کند اما با تنظیم زیر در مرورگر حل می‌شود':'The phone microphone only works on a secure page; this board cannot serve HTTPS, but the setting below fixes it in the browser','آن را در نوار آدرس':'Paste it in the address bar of','بچسبان و باز کن':'and open it'});
+Object.assign(EN,{'اتصال USB':'USB connection','حالت USB دستگاه':'Device USB mode','اتصال با کابل USB':'Connect via USB cable','قطع ارتباط USB':'Disconnect USB','USB فعال · متصل':'USB active · connected','USB فعال':'USB active','وای‌فای (USB پس از راه‌اندازی مجدد)':'Wi-Fi (USB after reboot)','USB: در انتظار دستگاه…':'USB: waiting for the device…','USB: برای اتصال اینجا را بزن':'USB: tap here to connect','برای USB صفحه را از فایل محلی یا HTTPS باز کن':'To use USB open this page as a local file or over HTTPS','اتصال با WebUSB (اندروید)':'Connect via WebUSB (Android)'});
+const _confirm=window.confirm.bind(window);window.confirm=m=>_confirm(LANG==='en'?trStr(m):m);
+
+/* ---------- تغییر کانال با کشیدن / اسکرول روی نمایشگر ---------- */
+function lcdChan(n){$('#lcdF').textContent=(2400+n)+'.000';$('#lcdCh').textContent=n;$('#lcdMk').style.left=(n/83*100)+'%'}
+function chSet(n){n=Math.max(0,Math.min(83,n));if(n===C.ch)return;C.ch=n;lcdChan(n);updSpec();setK('ch',n)}
+{const lcd=$('#lcd');let dx=null,acc=0,wacc=0;
+ lcd.addEventListener('pointerdown',e=>{if(e.target.closest('.lcd-arrow'))return;dx=e.clientX;acc=0;if(lcd.setPointerCapture)try{lcd.setPointerCapture(e.pointerId)}catch(_){}});
+ lcd.addEventListener('pointermove',e=>{if(dx==null)return;acc+=e.clientX-dx;dx=e.clientX;const st=Math.trunc(acc/16);if(st){acc-=st*16;chSet(C.ch+st)}});
+ ['pointerup','pointercancel'].forEach(t=>lcd.addEventListener(t,()=>{dx=null}));
+ lcd.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!d)return;e.preventDefault();wacc+=d;const st=Math.trunc(wacc/40);if(st){wacc-=st*40;chSet(C.ch+st)}},{passive:false});
+ lcd.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){chSet(C.ch+1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){chSet(C.ch-1);e.preventDefault()}});
+ $('#chPrev').onclick=()=>chSet(C.ch-1);$('#chNext').onclick=()=>chSet(C.ch+1)}
+
+/* ---------- پروفایل داخل کارت «دستگاه» ---------- */
+function embedProfile(){const pc=$('#profcard'),first=$('#form .card');if(!pc||!first)return;pc.className='prof-embed';first.append(pc)}
+
+/* ---------- آدرس IP ---------- */
+function ipValid(s){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s.trim());if(!m)return false;const a=m.slice(1).map(Number);if(a.some(x=>x>255))return false;
+  return(a[0]===10||(a[0]===172&&a[1]>=16&&a[1]<=31)||(a[0]===192&&a[1]===168))&&a[3]>=1&&a[3]<=254}
+$('#ipSet').onclick=()=>{const v=$('#ipIn').value.trim();
+  if(!ipValid(v)){toast('آدرس IP معتبر نیست','bad');return}
+  if(v===C.apip){toast('این آدرس همین حالا فعال است');return}
+  if(!confirm('بعد از تغییر آدرس، ارتباط این صفحه قطع می‌شود. دوباره به وای‌فای وصل شو و آدرس جدید را باز کن. ادامه؟'))return;
+  send('set:apip='+v);const a=$('#ipLink');a.hidden=false;a.href='http://'+v+'/';a.textContent='http://'+v+'/';toast('آدرس جدید ذخیره شد')};
+$('#ipDef').onclick=()=>{$('#ipIn').value='192.168.4.1';$('#ipSet').click()};
+
+/* ---------- نادیده‌گرفتن دستگاه‌ها / میوت کلی / OLED / تاریخچه ---------- */
+const IGN={};let MUTE=false,ignFor=0;
+const ignTxt=f=>'نادیده: '+[(f&1)?'گروه':'',(f&2)?'خصوصی':''].filter(Boolean).join(' + ');
+function ignBadge(id){const b=el('span','ignb');b.innerHTML=ic('volx');b.append(document.createTextNode(ignTxt(IGN[id])));return b}
+function refreshIgn(){pcSig='';devSig='';convSig='';if(S){renderPeerCards(S);renderDevs(S);updWins(S)}}
+function onIgn(m){for(const k in IGN)delete IGN[k];(m.l||[]).forEach(([id,f])=>{if(f)IGN[id]=f});refreshIgn()}
+function showIgn(id){ignFor=id;$('#ignName').textContent=devName(id)+'  ·  ID '+id;$('#igG').checked=!!(IGN[id]&1);$('#igP').checked=!!(IGN[id]&2);$('#ignMenu').hidden=false;$('#ignBd').hidden=false}
+function closeIgn(){$('#ignMenu').hidden=true;$('#ignBd').hidden=true}
+function setIgn(){const f=($('#igG').checked?1:0)|($('#igP').checked?2:0);if(f)IGN[ignFor]=f;else delete IGN[ignFor];send('ign:'+ignFor+':'+f);refreshIgn()}
+$('#igG').onchange=setIgn;$('#igP').onchange=setIgn;$('#igX').onclick=closeIgn;$('#ignBd').onclick=closeIgn;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeIgn()});
+function holdIgn(host,id){let t=null,sx=0,sy=0,fired=false;const cancel=()=>{if(t){clearTimeout(t);t=null}};
+  host.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,input,select,textarea'))return;fired=false;sx=e.clientX;sy=e.clientY;cancel();
+    t=setTimeout(()=>{t=null;fired=true;if(navigator.vibrate&&!MUTE)navigator.vibrate(30);showIgn(id)},550)});
+  host.addEventListener('pointermove',e=>{if(t&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel()});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>host.addEventListener(n,cancel));
+  host.addEventListener('contextmenu',e=>{e.preventDefault();showIgn(id)});
+  host.addEventListener('click',e=>{if(fired){e.stopImmediatePropagation();e.preventDefault();fired=false}},true)}
+function updMute(){const b=$('#bMute');b.classList.toggle('muted',MUTE);b.querySelector('use').setAttribute('href',MUTE?'#i-volx':'#i-vol');b.title=MUTE?'صدا و اعلان‌ها قطع است':'قطع صدا و اعلان‌ها'}
+$('#bMute').onclick=()=>{MUTE=!MUTE;updMute();send('mute:'+(MUTE?1:0));toast(MUTE?'صدا و اعلان‌ها قطع شد':'صدا و اعلان‌ها فعال شد')};
+function syncSys(m){
+  if(document.activeElement!==$('#obR')){$('#obR').value=m.ob;rp($('#obR'))}$('#obV').textContent=m.ob+'%';
+  $$('#otSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===m.ot));
+  {const o=$('#otR');if(document.activeElement!==o){if(m.ot)o.value=m.ot;rp(o)}$('#otV').textContent=fmtOt(m.ot)}
+  const hm=m.hmax||28;['hg','hp'].forEach(k=>{const r=$('#'+k+'R');r.max=hm;if(document.activeElement!==r){r.value=m[k];rp(r)}$('#'+k+'V').textContent=m[k]})}
+$('#obR').addEventListener('input',e=>{rp(e.target);$('#obV').textContent=e.target.value+'%';setK('ob',e.target.value)});
+$$('#otSeg button').forEach(b=>b.onclick=()=>{send('set:ot='+b.dataset.v);$$('#otSeg button').forEach(x=>x.classList.toggle('on',x===b));$('#otV').textContent=fmtOt(+b.dataset.v);if(+b.dataset.v){$('#otR').value=b.dataset.v;rp($('#otR'))}});
+function fmtOt(s){return !s?'خاموش':s<60?s+' ثانیه':(s%60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):(s/60))+' دقیقه'}
+$('#otR').addEventListener('input',e=>{rp(e.target);const v=+e.target.value;$('#otV').textContent=fmtOt(v);setK('ot',v);$$('#otSeg button').forEach(x=>x.classList.toggle('on',+x.dataset.v===v))});
+['hg','hp'].forEach(k=>$('#'+k+'R').addEventListener('input',e=>{rp(e.target);$('#'+k+'V').textContent=e.target.value;setK(k,e.target.value)}));
+
+/* ---------- میکروفن و پخش صدا: خود دستگاه یا این گوشی ---------- */
+const AUD={mic:P.g('micSrc','device'),out:P.g('outSrc','device'),micDev:P.g('micDev',''),outDev:P.g('outDev','')};
+const audSecure=()=>!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const audMicPhone=()=>AUD.mic==='phone'&&audSecure();
+function audRegister(){send('aud:'+(audMicPhone()?1:0)+':'+(AUD.out==='phone'?1:0))}
+function audSave(){P.s('micSrc',AUD.mic);P.s('outSrc',AUD.out);P.s('micDev',AUD.micDev);P.s('outDev',AUD.outDev)}
+function audUI(){
+  $$('#micSrc button').forEach(b=>b.classList.toggle('on',b.dataset.s===AUD.mic));
+  $$('#outSrc button').forEach(b=>b.classList.toggle('on',b.dataset.s===AUD.out));
+  $$('#audMode button').forEach(b=>b.classList.toggle('on',AUD.mic===AUD.out&&b.dataset.m===AUD.mic));
+  $('#micDev').hidden=AUD.mic!=='phone';$('#outDev').hidden=AUD.out!=='phone';
+  let n='';
+  if(AUD.mic==='phone'&&!audSecure())n='میکروفن گوشی فقط روی صفحه امن (HTTPS) کار می‌کند؛ تا آن موقع از میکروفن دستگاه استفاده می‌شود. در Chrome اندروید می‌توانی آدرس این صفحه را در chrome://flags/#unsafely-treat-insecure-origin-as-secure اضافه کنی.';
+  else if(AUD.out==='phone')n='برای پخش در گوشی یک‌بار روی صفحه بزن تا مرورگر صدا را آزاد کند.';
+  $('#audNote').textContent=n}
+function audSet(mic,out){if(mic)AUD.mic=mic;if(out)AUD.out=out;if(AUD.out!=='phone')nextT=0;audSave();audUI();audRegister();
+  if(AUD.mic==='phone'||AUD.out==='phone')audDevices();if(AUD.mic==='phone'&&!audSecure())toast('میکروفن گوشی روی این صفحه در دسترس نیست','bad');if(mic==='phone'){if(audSecure())micPrime();micStatus()}}
+async function audDevices(){if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return;let d=[];try{d=await navigator.mediaDevices.enumerateDevices()}catch(e){return}
+  const fill=(sel,kind,cur,pre)=>{sel.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent='پیش‌فرض';sel.append(o0);
+    d.filter(x=>x.kind===kind).forEach((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.label||(pre+' '+(i+1));sel.append(o)});sel.value=cur;if(sel.value!==cur)sel.value=''};
+  fill($('#micDev'),'audioinput',AUD.micDev,'Microphone');fill($('#outDev'),'audiooutput',AUD.outDev,'Speaker')}
+/* playback of the audio the device receives (8 kHz, 8 bit -> 24 kHz) */
+let AC=null,outGain=null,nextT=0;
+function audSink(){if(AC&&AC.setSinkId)AC.setSinkId(AUD.outDev||'').catch(()=>{})}
+function acEnsure(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;AC=new A();outGain=AC.createGain();outGain.connect(AC.destination);audSink()}if(AC.state==='suspended')AC.resume();return AC}
+function playSamples(u8){if(AUD.out!=='phone'||MUTE)return;const ac=acEnsure();if(!ac)return;const n=u8.length,k=3,buf=ac.createBuffer(1,n*k,24000),ch=buf.getChannelData(0),g=(C.vol||6)/6;
+  let prev=(u8[0]-128)/128*g;for(let i=0;i<n;i++){const v=(u8[i]-128)/128*g;for(let j=0;j<k;j++)ch[i*k+j]=prev+(v-prev)*(j+1)/k;prev=v}
+  const src=ac.createBufferSource();src.buffer=buf;src.connect(outGain);const t=Math.max(ac.currentTime+.06,nextT);src.start(t);nextT=t+n*k/24000}
+function onAudio(buf){const u=new Uint8Array(buf);if(u.length>2&&u[0]===1)playSamples(u.subarray(2))}
+document.addEventListener('pointerdown',()=>{if(AUD.out==='phone')acEnsure()},{passive:true});
+/* phone microphone -> device (8 kHz, 8 bit, binary frames) */
+let micStream=null,micCtx=null,micProc=null,micNode=null,micOnFlag=false,micTimer=null,micLvl=0;
+async function micStart(){if(!audMicPhone())return;clearTimeout(micTimer);micOnFlag=true;if(micProc)return;
+  try{micStream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:AUD.micDev?{exact:AUD.micDev}:undefined,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){micOnFlag=false;toast(e&&e.name==='NotFoundError'?'میکروفنی پیدا نشد':'دسترسی به میکروفن ممکن نشد','bad');micStatus(e);return}
+  audDevices();const A=window.AudioContext||window.webkitAudioContext;micCtx=new A();if(micCtx.state==='suspended')micCtx.resume();const ratio=micCtx.sampleRate/8000;
+  micNode=micCtx.createMediaStreamSource(micStream);micProc=micCtx.createScriptProcessor(2048,1,1);let acc=0,cnt=0,pos=0;
+  micProc.onaudioprocess=e=>{const inp=e.inputBuffer.getChannelData(0),out=[],gain=1+((C.mic||2)-1)*.6;let pk=0;
+    for(let i=0;i<inp.length;i++){acc+=inp[i];cnt++;pos++;if(pos>=ratio){pos-=ratio;const v=acc/cnt;acc=0;cnt=0;let s=128+Math.round(v*gain*127);s=Math.max(0,Math.min(255,s));pk=Math.max(pk,Math.abs(s-128));out.push(s)}}
+    micLvl=Math.max(micLvl,pk/127);if(!micOnFlag||!out.length||!ws||ws.readyState!==1)return;
+    const fr=new Uint8Array(out.length+1);fr[0]=2;fr.set(out,1);ws.send(fr)};
+  micNode.connect(micProc);micProc.connect(micCtx.destination)}
+function micStopSoon(){setTimeout(()=>{if(!held&&!pvHeld)micOnFlag=false},180);clearTimeout(micTimer);micTimer=setTimeout(micClose,45000)}
+function micClose(){micOnFlag=false;try{if(micProc){micProc.disconnect();micProc.onaudioprocess=null}if(micNode)micNode.disconnect();if(micStream)micStream.getTracks().forEach(t=>t.stop());if(micCtx)micCtx.close()}catch(e){}micProc=micNode=micStream=micCtx=null}
+setInterval(()=>{const w=Math.min(100,micLvl*140)+'%';$('#micLvl').style.width=w;$('#micLvl2').style.width=w;micLvl*=.6},100);
+$$('#audMode button').forEach(b=>b.onclick=()=>audSet(b.dataset.m,b.dataset.m));
+$$('#micSrc button').forEach(b=>b.onclick=()=>audSet(b.dataset.s,null));
+$$('#outSrc button').forEach(b=>b.onclick=()=>audSet(null,b.dataset.s));
+$('#micDev').onchange=e=>{AUD.micDev=e.target.value;audSave();micClose()};
+$('#outDev').onchange=e=>{AUD.outDev=e.target.value;audSave();audSink()};
+$('#audTest').onclick=()=>{if(AUD.out!=='phone'){toast('پخش از بلندگوی خود دستگاه انجام می‌شود');return}
+  const ac=acEnsure();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.15;o.connect(g);g.connect(outGain||ac.destination);o.start();o.stop(ac.currentTime+.35)};
+/* ---------- quick mic detection / test (phone mode) ---------- */
+let tState=null,permHook=false,helpForce=false;
+const MIC_FLAG='chrome://flags/#unsafely-treat-insecure-origin-as-secure';
+const micErr=e=>e&&e.name==='NotFoundError'?'میکروفنی پیدا نشد':'دسترسی به میکروفن ممکن نشد';
+const micCons=()=>({audio:{deviceId:AUD.micDev?{exact:AUD.micDev}:undefined,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+function micHelpBuild(){const h=$('#micHelp');if(h._b)return;h._b=1;
+  const row=(t,bt,fn)=>{const d=el('div','');d.style.marginTop='8px';d.append(el('span','',t));if(bt){const b=el('button','btn ghost sm',bt);b.style.marginInlineStart='8px';b.onclick=fn;d.append(b)}return d};
+  h.append(el('div','','میکروفن گوشی فقط روی صفحه امن کار می‌کند؛ این برد نمی‌تواند وب امن ارائه کند اما با تنظیم زیر در مرورگر حل می‌شود'),
+    row('1) ','کپی آدرس تنظیمات Chrome',()=>copyText(MIC_FLAG)),
+    row('2) آن را در نوار آدرس Chrome بچسبان و باز کن'),
+    row('3) این آدرس را در بخش Insecure origins treated as secure بنویس ','کپی آدرس دستگاه',()=>copyText(location.origin)),
+    row('4) گزینه را Enabled کن و Relaunch بزن'),
+    row('Firefox: about:config -> media.devices.insecure.enabled / media.getusermedia.insecure.enabled = true'),
+    row('آیفون (Safari) راهی برای این کار ندارد؛ از میکروفن خود دستگاه استفاده کن'))}
+function micHelpFile(){const h=$('#micHelp');if(h._b===2)return;h._b=2;h.textContent='';
+  const row=t=>{const d=el('div','',t);d.style.marginTop='8px';return d};
+  h.append(el('div','','Chrome اندروید برای صفحه‌ای که به‌صورت فایل محلی (file://) باز شده اجازه میکروفن نمی‌دهد، حتی اگر در تنظیمات Allow باشد. صفحه را از یک آدرس امن باز کن:'),
+    row('الف) HTTPS: فایل را با نام index.html روی GitHub Pages بگذار و آدرس https://… را در Chrome باز کن؛ اجازه میکروفن و USB دائمی می‌ماند'),
+    row('ب) بدون اینترنت: در برنامه Termux این دستورها را بزن: pkg install python ؛ termux-setup-storage ؛ cd ~/storage/downloads ؛ python -m http.server 8080 — بعد در Chrome باز کن: http://localhost:8080/WalkieTalkie_USB.html'))}
+async function micStatus(err){const s=$('#micSt'),h=$('#micHelp');if(!s)return;let t,c='';
+  if(!audSecure()){t='نیاز به صفحه امن';c='var(--bad)'}
+  else{let p='';try{const q=await navigator.permissions.query({name:'microphone'});p=q.state;if(!permHook){permHook=true;q.onchange=()=>{micStatus();audDevices()}}}catch(e){}
+    if(err&&err.name==='NotFoundError'){t='میکروفنی پیدا نشد';c='var(--bad)'}
+    else if(p==='denied'||(err&&err.name==='NotAllowedError')){t=(location.protocol==='file:'&&ANDROID)?'رد شده؛ Chrome اندروید برای فایل محلی اجازه نمی‌دهد (راه‌حل در پایین)':'رد شده؛ از تنظیمات سایت در مرورگر اجازه بده';c='var(--bad)'}
+    else if(p==='granted'||tState){t='آماده';c='var(--rxc)'}
+    else t='هنوز اجازه گرفته نشده'}
+  s.textContent=t;s.style.color=c;
+  const need=!audSecure()&&(AUD.mic==='phone'||helpForce),fileDen=audSecure()&&location.protocol==='file:'&&ANDROID&&(t||'').startsWith('رد شده');
+  h.hidden=!(need||fileDen);if(need)micHelpBuild();else if(fileDen)micHelpFile()}
+async function micPrime(retry){try{const st=await navigator.mediaDevices.getUserMedia({audio:{deviceId:AUD.micDev?{exact:AUD.micDev}:undefined}});st.getTracks().forEach(t=>t.stop());await audDevices();micStatus();toast('میکروفن گوشی آماده است')}
+  catch(e){if(e&&e.name==='OverconstrainedError'&&!retry){AUD.micDev='';audSave();return micPrime(true)}micStatus(e);toast(e&&e.name==='NotFoundError'?'میکروفنی پیدا نشد':'اجازه میکروفن داده نشد','bad')}}
+function micTestStop(){if(!tState)return;clearInterval(tState.tm);clearTimeout(tState.to);try{tState.st.getTracks().forEach(t=>t.stop());tState.ctx.close()}catch(e){}tState=null;$('#micTest').textContent='فعال‌سازی و تست میکروفن';micStatus()}
+async function micTest(){if(tState){micTestStop();return}
+  if(!audSecure()){helpForce=true;micStatus();toast('میکروفن گوشی روی این صفحه در دسترس نیست','bad');return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia(micCons())}catch(e){micStatus(e);toast(micErr(e),'bad');return}
+  audDevices();const A=window.AudioContext||window.webkitAudioContext,ctx=new A();if(ctx.state==='suspended')ctx.resume();
+  const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(512);
+  const tm=setInterval(()=>{an.getByteTimeDomainData(buf);let pk=0;for(let i=0;i<buf.length;i++)pk=Math.max(pk,Math.abs(buf[i]-128));micLvl=Math.max(micLvl,pk/127)},70);
+  tState={st,ctx,tm,to:setTimeout(micTestStop,20000)};$('#micTest').textContent='توقف تست';micStatus();toast('میکروفن فعال است؛ صحبت کن تا نوار حرکت کند')}
+async function micRec(){const btn=$('#micRec');if(btn.disabled)return;
+  if(!audSecure()){helpForce=true;micStatus();toast('میکروفن گوشی روی این صفحه در دسترس نیست','bad');return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia(micCons())}catch(e){micStatus(e);toast(micErr(e),'bad');return}
+  audDevices();btn.disabled=true;const A=window.AudioContext||window.webkitAudioContext,ctx=new A();if(ctx.state==='suspended')ctx.resume();
+  const src=ctx.createMediaStreamSource(st),pr=ctx.createScriptProcessor(4096,1,1),chunks=[];
+  pr.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));micLvl=Math.max(micLvl,pk)};
+  src.connect(pr);pr.connect(ctx.destination);btn.textContent='در حال ضبط…';
+  setTimeout(()=>{try{pr.disconnect();pr.onaudioprocess=null;src.disconnect();st.getTracks().forEach(t=>t.stop())}catch(e){}
+    const ratio=ctx.sampleRate/8000,gain=1+((C.mic||2)-1)*.6,out=[];let acc=0,cnt=0,pos=0;
+    chunks.forEach(c=>{for(let i=0;i<c.length;i++){acc+=c[i];cnt++;pos++;if(pos>=ratio){pos-=ratio;const v=acc/cnt;acc=0;cnt=0;out.push(Math.max(0,Math.min(255,128+Math.round(v*gain*127))))}}});
+    const n=out.length,k=3,b=ctx.createBuffer(1,Math.max(1,n*k),24000),ch=b.getChannelData(0);let prev=n?(out[0]-128)/128:0;
+    for(let i=0;i<n;i++){const v=(out[i]-128)/128;for(let j=0;j<k;j++)ch[i*k+j]=prev+(v-prev)*(j+1)/k;prev=v}
+    const bs=ctx.createBufferSource();bs.buffer=b;bs.connect(ctx.destination);btn.textContent='در حال پخش…';
+    bs.onended=()=>{btn.textContent='ضبط 3 ثانیه و پخش';btn.disabled=false;try{ctx.close()}catch(e){}};bs.start()},3000)}
+$('#micTest').onclick=micTest;$('#micRec').onclick=micRec;
+micStatus();
+audUI();if(AUD.mic==='phone'||AUD.out==='phone')audDevices();
+
+buildSpec();buildForm();embedProfile();buildQuick();buildMask();connect();
+go(P.g('page','dash'));applyLang();
+</script>
+</body>
+</html>
